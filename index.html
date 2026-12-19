@@ -1,0 +1,339 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#091117"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<title>Pedro · Chat Radar</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f2f7fa;background:#091117 radial-gradient(ellipse at 12% 0%,#12403f88,transparent 54%) fixed;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;--m:#66efc1;--s:#a7bac5;--b:#ffffff18;--r:#ff858f;color-scheme:dark}
+main{max-width:1220px;margin:auto;padding:calc(26px + env(safe-area-inset-top)) 26px 68px}
+header,nav,.row,.brand,.rail,.chips{display:flex;align-items:center;gap:10px}header,.row{justify-content:space-between}.brand{font-size:19px;font-weight:650;letter-spacing:-.6px}.brand img{width:42px;border-radius:14px}.brand small{font-weight:450;letter-spacing:0}
+nav,section,button{border:1px solid var(--b);background:#ffffff08;border-radius:16px}
+nav{padding:4px;gap:2px}button{font:inherit;color:var(--s);cursor:pointer;min-height:42px;padding:7px 15px;font-weight:550}button:hover{background:#ffffff14}button:disabled{opacity:.36;cursor:default}nav button{background:none;border:0;min-height:36px;border-radius:12px}.selected{background:#ffffff18;color:white;box-shadow:0 2px 7px #0002}
+.rail{margin:25px 0 18px}.chips{overflow:auto;scrollbar-width:none}.chips button{white-space:nowrap;font-size:14px}.chips .selected{border-color:#65efc170;background:#42efba13}.today{color:var(--m)}.arrow{font-size:21px;padding:0;width:42px;flex:none}.end{margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}.metrics{grid-template-columns:1.25fr repeat(5,minmax(0,1fr))}
+section{padding:22px;border-radius:24px;background:linear-gradient(130deg,#d0eeff0e,#ffffff04),#0f1922bb;backdrop-filter:blur(22px);box-shadow:0 12px 36px #0002,inset 0 1px #ffffff05;min-width:0;margin-bottom:16px}.grid section{margin:0}
+h1,h2,h3{letter-spacing:-.55px;margin:0 0 16px;font-size:19px;font-weight:600}h1{font-size:30px;letter-spacing:-1px;margin:0}small,.muted,th{font-size:13px;color:var(--s);display:block}th{display:table-cell}small{line-height:1.55}.positive{color:var(--m)}.negative{color:var(--r)}
+strong{display:block;font-size:clamp(24px,2.25vw,34px);letter-spacing:-1.2px;margin-top:9px;line-height:1.2}
+.hero{background:repeating-radial-gradient(circle at 106% 100%,transparent 0 16px,#6bffcb22 17px 18px),linear-gradient(115deg,#125447,#103638);border-color:#66efc144}.loss{background:#492632}
+.tag{display:inline-block;font-size:12px;padding:4px 9px;border-radius:10px;background:#ffffff0c;white-space:nowrap}
+.item{padding:13px 0;border-top:1px solid var(--b)}.item:last-child{padding-bottom:0}.track{height:7px;border-radius:8px;background:#ffffff0c;margin:10px 0 5px;overflow:hidden}.track div{height:100%;background:linear-gradient(90deg,#23a596,var(--m));border-radius:8px}
+.t{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}td,th{padding:12px 12px 12px 0;border-bottom:1px solid var(--b);min-width:76px}td:first-child{min-width:140px}td:last-child{padding-right:0}tr:last-child td{border:0}summary{cursor:pointer}details[open] summary{margin-bottom:22px}li{margin:10px 0}a{color:var(--m)}.intro{margin:24px 0 10px}.right{text-align:right}svg{width:100%;display:block}.legend{display:flex;gap:14px;font-size:13px}
+@media(max-width:1100px){.metrics{grid-template-columns:repeat(3,1fr)}.hero{grid-column:auto}section{padding:17px}}
+@media(max-width:740px){main{padding:calc(16px + env(safe-area-inset-top)) 15px calc(95px + env(safe-area-inset-bottom))}nav{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:8%;width:84%;z-index:10;background:#14252fe0;backdrop-filter:blur(26px);box-shadow:0 6px 30px #0007;border-radius:26px}nav button{flex:1;border-radius:24px;min-height:43px}.grid{grid-template-columns:1fr;gap:11px;margin-bottom:11px}.metrics{grid-template-columns:1fr 1fr}.hero strong{font-size:39px}strong{font-size:25px;margin-top:5px}.rail{gap:6px;margin:18px 0 12px}.chips button{padding:6px 10px}.intro{display:block;margin-top:16px}.right{text-align:left}h1{font-size:24px}.intro small{font-size:12px}.arrow{width:36px}section{border-radius:21px}body{font-size:14px}.metrics section{padding:15px 17px}}
+.manager{display:flex;padding:4px;background:#09151b;border:1px solid var(--b);border-radius:16px}
+.manager button{border:none;background:transparent;min-height:36px;border-radius:12px}
+.manager .selected{background:#62ffc6;color:#092820}
+.item b{overflow-wrap:anywhere}
+@media(max-width:740px){header .tag{display:none}.manager button{padding:6px 11px}}
+.tax{margin:12px 0 18px;font-size:13px;color:#a8c0c9}.tax small{margin-top:8px} .metrics strong{overflow-wrap:anywhere}
+.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}.intro{display:flex;align-items:baseline;flex-wrap:wrap;margin:8px 0 14px}.tax{margin:0}.tax[open]{width:100%}.compact{padding:8px 0}.compact small:last-child{white-space:nowrap}
+.grid>*{min-width:0}.matrix{scrollbar-color:#457e78 transparent;scrollbar-width:thin;overscroll-behavior-x:contain}.matrix td,.matrix th{text-align:right;padding:11px;min-width:85px;white-space:nowrap}.matrix tr>*:first-child{text-align:left;position:sticky;left:0;background:#17242d;min-width:94px;max-width:155px;white-space:normal;box-shadow:6px 0 12px #0002}.matrix .positive{background:#36e7a515}.matrix .negative{background:#ff687615}
+.event{display:flex;gap:16px;padding:0 0 18px 18px;border-left:1px solid #62ffc659;position:relative}.event:before{content:'';position:absolute;left:-4px;top:6px;width:7px;height:7px;border-radius:50%;background:var(--m)}time{color:var(--m);font-variant-numeric:tabular-nums}
+@media(max-width:740px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.metrics section{padding:10px 13px}.metrics strong{font-size:23px}.metrics small,.compact small{font-size:11px}.compact{padding:6px 0}.brand img{display:none}.brand small{font-size:11px}.rail{margin:12px 0}.intro h1{font-size:18px}.intro{margin:8px 0}.row b{overflow-wrap:anywhere}.matrix td,.matrix th{font-size:12px;min-width:70px;padding:9px}.matrix tr>*:first-child{min-width:80px;max-width:102px;overflow-wrap:anywhere}}
+.plot{position:relative;margin-top:12px}.plot canvas{display:block;width:100%;height:220px;touch-action:pan-y}.plot div{position:absolute;top:14px;background:#0a161df5;border:1px solid var(--b);border-radius:12px;padding:10px 14px;font-size:12px;pointer-events:none}.legend{flex-wrap:wrap;gap:6px 18px;align-items:baseline}.legend b{font-size:17px}.legend small{margin-left:auto}
+@media(max-width:740px){.plot canvas{height:180px}.legend b{font-size:15px}body{padding-bottom:calc(80px + env(safe-area-inset-bottom))}main{padding-bottom:16px}html{scroll-padding-bottom:100px}nav{bottom:0;left:0;width:100%;padding:8px 8% calc(8px + env(safe-area-inset-bottom));border-radius:0;background:#11212bee;-webkit-backdrop-filter:blur(24px)}}
+.types{width:fit-content;margin:12px auto 0}.split{height:5px;border-radius:5px;overflow:hidden;margin:6px 0;background:#ffb677}.split div{height:100%;background:#62ffc6}.metrics .parts{white-space:normal;line-height:1.4}.parts span{white-space:nowrap}
+header{flex-wrap:wrap!important;height:auto!important}header .manager{flex-wrap:wrap;max-width:100%}</style><meta name="robots" content="noindex,nofollow">
+<main><header><div class="brand"><img alt="" src="icon-192.png"><div>Pedro · Radar<small><span id="fresh"></span></small></div></div>
+<div class="manager" role="group" aria-label="Expert"><button onclick="choose(0)">Geral</button><button onclick="choose(1)">Carlão</button><button onclick="choose(2)">Luísa Mota</button><button onclick="choose(3)">Xicória</button><button onclick="choose(4)">Agatha</button><button onclick="choose(5)">Johann</button></div><nav><button onclick="view(0)">Resumo</button><button onclick="view(1)">Completo</button></nav><span class="tag">BRL · UTMify</span></header>
+<div class="manager types" role="group" aria-label="Tipo de campanha"><button>Tudo</button><button>Venda</button><button>Aquecimento</button></div>
+<div class="rail"><button class="arrow" aria-label="Dia anterior" onclick="move(-1)">‹</button><div class="chips"></div><button class="arrow" aria-label="Próximo dia" onclick="move(1)">›</button></div>
+<div id="panel"></div>
+<section id="state"><details><summary>Estado atual da operação</summary></details></section></main>
+<script>
+let dashboards=[[],[],[],[],[],[]];const $=s=>document.querySelector(s)
+async function loadData(){const get=u=>fetch(u+'?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(u);return r.json()});const idx=await get('data/index.json');dashboards=await Promise.all(idx.map(async g=>Object.fromEntries(await Promise.all(g.dates.map(async d=>[d,await get('data/'+g.i+'/'+d+'.json')])))))}
+let days={},dates=[],i=-1,full=0,abade=false,expert=0
+function choose(n){
+ const date=dates[i]
+ expert=n
+ days=filteredDays(dashboards[n])
+ dates=Object.keys(days)
+ i=dates.includes(date)?dates.indexOf(date):dates.length-1
+ try{localStorage.setItem('pedro.expert.v2',String(n))}catch{}
+ document.querySelectorAll('header .manager button').forEach((b,j)=>{
+  b.classList.toggle('selected',j===n)
+  b.setAttribute('aria-pressed',String(j===n))
+ })
+ $('#state').hidden=true
+ $('.rail').style.display=dates.length?'':'none'
+ render()
+}
+const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo'}).format(new Date())
+const esc=s=>String(s??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const fmt=n=>n==null?'—':n.toLocaleString('pt-BR',{maximumFractionDigits:2})
+const money=n=>n==null?'—':'R$'+fmt(n), tone=n=>n>0?'positive':n<0?'negative':''
+const roi=n=>n==null?'—':fmt(n)+'×'
+const labels={cpa:'CPA',ticket:'Ticket médio',imposto:'Imposto',campanha:'Campanha',gasto:'Gasto',fat:'Faturamento',vendas:'Vendas',lucro:'Lucro',roi:'ROI',conta:'Conta',estrutura:'Estrutura',leva:'Leva',status:'Situação',nome:'Anúncio',resultado:'Resultado',limite:'Limite diário',moeda:'Moeda',detalhe:'Detalhe',quantidade:'Qtd.',total:'Total'}
+const val=(r,k)=>['gasto','fat','lucro','imposto','cpa','ticket'].includes(k)?money(r[k]):k==='roi'?roi(r[k]):esc(r[k])
+const box=(title,body)=>`<section><h2>${title}</h2>${body||'<small>Sem registros.</small>'}</section>`
+function table(rows,fields){
+ if(!rows.length)return ''
+ const keys=fields.split(' ').filter(k=>rows.some(r=>r[k]!=null))
+ return '<div class="t"><table><tr>'+keys.map(k=>`<th>${labels[k]}</th>`).join('')+'</tr>'+rows.map(r=>'<tr>'+keys.map(k=>`<td class="${k==='lucro'?tone(r[k]):k==='roi'?tone(r[k]-1):''}">${val(r,k)}</td>`).join('')+'</tr>').join('')+'</table></div>'
+}
+const profitOrder=(a,b)=>(b.lucro??-Infinity)-(a.lucro??-Infinity)
+function situation(r){
+ const status=r.status_utmify||r.status||''
+ if(status==='ACTIVE')return 'Ativa'
+ if(/DISAPPROVED|REJECTED/.test(status))return 'Reprovada'
+ if(/PAUSED/.test(status)){
+  const rule=false&&/CBO/i.test(r.campanha)&&r.leva!=='LEVA 12'&&r.gasto>25&&!r.vendas
+  return rule?'Pausada pela regra*':'Pausada'
+ }
+ return status||'Sem status'
+}
+function groups(rows,key){
+ const map=new Map()
+ for(const r of rows){const k=r[key]??'—';if(!map.has(k))map.set(k,[]);map.get(k).push(r)}
+ return [...map].map(([name,list])=>{
+  const sum=k=>list.every(r=>r[k]!=null)?list.reduce((a,r)=>a+r[k],0):null
+  const gasto=sum('gasto'),fat=sum('fat')
+  const accounts=key==='conta'?null:groups(list,'conta').sort((a,b)=>a.name.localeCompare(b.name,'pt',{numeric:true}))
+  return {name,gasto,lucro:sum('lucro'),vendas:sum('vendas'),roi:gasto&&fat!=null?fat/gasto:null,accounts,states:list.map(situation)}
+ }).sort(profitOrder)
+}
+function ranges(rows){
+ const nums=rows.filter(r=>/^LEVA \d+$/.test(r.name)).map(r=>+r.name.slice(5)).sort((a,b)=>a-b)
+ const names=rows.filter(r=>!/^LEVA \d+$/.test(r.name)).map(r=>esc(r.name))
+ for(let j=0;j<nums.length;j++){
+  const start=nums[j]
+  while(nums[j+1]===nums[j]+1)j++
+  names.push('L'+start+(nums[j]>start?'–L'+nums[j]:''))
+ }
+ return names.join(', ')
+}
+function ranking(rows,batch=false){
+ const waiting=batch?rows.filter(x=>x.gasto===0):[]
+ const row=r=>{
+  const active=r.accounts.filter(a=>a.states.includes('Ativa')).length
+  const count=r.accounts.length
+  const detail=r.accounts.map(a=>{
+   const states=[...new Set(a.states)].map(state=>{
+    const n=a.states.filter(x=>x===state).length
+    return (n>1?n+'× ':'')+esc(state)
+   }).join(' · ')
+   return `<div class="row item"><span><b>${esc(a.name)}</b> <small>${states}</small></span><b class="${tone(a.lucro)}">${money(a.lucro)}</b></div>`
+  }).join('')
+  return `<details class="item compact"><summary style="list-style:none"><div class="row"><b>▸ ${esc(r.name)}</b><b class="${tone(r.lucro)}">${money(r.lucro)}</b></div><div class="row"><small class="${tone(active)}">Ativa em ${active} de ${count} ${count===1?'conta':'contas'}</small><small>${fmt(r.vendas)} vendas · ROI ${roi(r.roi)}</small></div></summary><small>Conta · Situação · Lucro</small>${detail}</details>`
+ }
+ return rows.filter(x=>!waiting.includes(x)).map(row).join('')+(waiting.length?`<details class="item"><summary>Aguardando início (${ranges(waiting)})</summary>${waiting.map(row).join('')}</details>`:'')
+}
+function matrix(c,batches,accounts){
+ const head=accounts.map(a=>'<th>'+esc(a.conta.replace(/^GM | (BRL|USD)$/g,''))+'</th>').join('')
+ return box('Lucro por leva × conta',`<div class="t matrix"><table><tr><th>Leva</th>${head}</tr>`+batches.filter(b=>b.gasto>0).map(b=>{
+  const byAccount=new Map(groups(c.filter(x=>x.leva===b.name),'conta').map(x=>[x.name,x.lucro]))
+  return '<tr><td>'+esc(b.name)+'</td>'+accounts.map(a=>{
+   const v=byAccount.get(a.conta)
+   return `<td class="${tone(v)}">${money(v)}</td>`
+  }).join('')+'</tr>'
+ }).join('')+'</table></div>')
+}
+function accountRows(rows){
+ return rows.map(r=>{
+  const spent=r.gasto*(r.moeda==='USD'?1/5.5:1)
+  const limit=r.dsl??Number(r.limite?.replace(/[^0-9,]/g,'').replace(',','.'))
+  const pct=100*spent/limit
+  const bar=limit>0&&Number.isFinite(pct)?`<div class="track"><div style="width:${Math.min(100,pct)}%;${pct>90?'background:#ff8290':''}"></div></div><small class="${pct>90?'negative':''}">${pct>90?'⚠ ':''}${fmt(pct)}% · ${r.moeda} ${fmt(spent)} de ${fmt(limit)}</small>`:''
+  return `<div class="item"><div class="row"><b>${esc(r.conta)}</b><b class="${tone(r.lucro)}">${money(r.lucro)}</b></div><small>Gasto ${money(r.gasto)} · ${fmt(r.vendas)} vendas</small>${bar}</div>`
+ }).join('')
+}
+const plots=new Map()
+function chart(){
+ const closed=dates.filter(d=>d<today)
+ const note=dates.includes(today)?'<small>'+short(today)+' · parcial, fora da curva</small>':''
+ if(!closed.length)return box('Evolução diária',note)
+ return area('daily','Evolução diária'+(note?' · '+short(today)+' parcial fora da curva':''),closed.map(d=>({...days[d].resumo,label:short(d),t:Date.parse(d)})),['gasto','fat','lucro'])
+}
+function hourly(points=[]){
+ return area('hours','Acumulado por hora',points.map(p=>({...p,label:p.hora,t:p.hora.split(':').reduce((n,v)=>60*n+Number(v),0)})),['gasto','lucro'])
+}
+function area(id,title,rows,keys){
+ if(!rows.length)return ''
+ const last=rows.at(-1),colors={gasto:'#ffb677',fat:'#82aeff',lucro:'#66efc1'}
+ plots.set(id,{rows,keys,colors})
+ const legend=keys.map(k=>`<span style="color:${k==='lucro'&&last[k]<0?'#ff858f':colors[k]}">${labels[k]} <b>${money(last[k])}</b></span>`).join('')
+ return box(title,`<div class="legend">${legend}<small>${last.label}</small></div><div class="plot"><canvas id="${id}" aria-label="${title}"></canvas><div hidden></div></div>`)
+}
+const observer=new ResizeObserver(entries=>entries.forEach(({target})=>{
+ if(target.isConnected&&target.clientWidth)drawArea(target)
+}))
+function drawArea(canvas){
+ const {rows,keys,colors}=plots.get(canvas.id)
+ const w=canvas.clientWidth,h=canvas.clientHeight,dpr=devicePixelRatio
+ canvas.width=w*dpr
+ canvas.height=h*dpr
+ const ctx=canvas.getContext('2d')
+ ctx.scale(dpr,dpr)
+ ctx.font='11px -apple-system, sans-serif'
+ const nums=rows.flatMap(r=>keys.map(k=>r[k])).filter(Number.isFinite)
+ const lo=Math.min(0,...nums),hi=Math.max(0,...nums)||(lo?0:1)
+ const top=12,bottom=h-28,right=w-30
+ const left=Math.max(46,...[lo,hi].map(v=>ctx.measureText(fmt(v)).width+14))
+ const start=rows[0].t,span=rows.at(-1).t-start
+ const x=r=>left+(right-left)*(span?(r.t-start)/span:.5)
+ const y=v=>top+(bottom-top)*(hi-v)/(hi-lo),zero=y(0)
+ ctx.fillStyle='#a7bac5'
+ ctx.textAlign='right'
+ for(const v of [0,hi,hi/2,lo,lo/2].filter((v,j,a)=>a.slice(0,j).every(u=>Math.abs(y(v)-y(u))>18))){
+  ctx.fillText(fmt(v),left-9,y(v)+4)
+  ctx.fillStyle=v===0?'#ffffff44':'#ffffff13'
+  ctx.fillRect(left,y(v),right-left,1)
+  ctx.fillStyle='#a7bac5'
+ }
+ ctx.textAlign='center'
+ let prev=-Infinity
+ rows.forEach((r,j)=>{
+  if(j===rows.length-1||(x(r)-prev>=70&&right-x(r)>=70)){
+   ctx.fillText(r.label,x(r),h-6)
+   prev=x(r)
+  }
+ })
+ for(const k of keys){
+  const path=new Path2D(),fill=new Path2D()
+  let first,p
+  function close(){
+   if(!p)return
+   if(first===p){path.moveTo(x(p)-3,y(p[k]));path.lineTo(x(p)+3,y(p[k]))}
+   fill.lineTo(x(p),zero)
+   fill.closePath()
+   p=null
+  }
+  for(const r of rows){
+   if(!Number.isFinite(r[k])){close();continue}
+   if(!p){
+    first=r
+    path.moveTo(x(r),y(r[k]))
+    fill.moveTo(x(r),zero)
+    fill.lineTo(x(r),y(r[k]))
+   }else{
+    const mid=(x(p)+x(r))/2
+    for(const line of [path,fill])line.bezierCurveTo(mid,y(p[k]),mid,y(r[k]),x(r),y(r[k]))
+   }
+   p=r
+  }
+  close()
+  for(const negative of [false,true]){
+   if(negative&&lo===0)continue
+   const color=negative&&k==='lucro'?'#ff858f':colors[k]
+   ctx.save()
+   ctx.beginPath()
+   ctx.rect(0,negative?zero:0,w,negative?h-zero:zero+(lo===0?2:0))
+   ctx.clip()
+   const gradient=ctx.createLinearGradient(0,negative?bottom:top,0,zero)
+   gradient.addColorStop(0,color+'47')
+   gradient.addColorStop(1,color+'00')
+   ctx.fillStyle=gradient
+   ctx.fill(fill)
+   ctx.strokeStyle=color
+   ctx.lineWidth=2
+   ctx.lineCap='round'
+   ctx.stroke(path)
+   ctx.restore()
+  }
+ }
+ const tip=canvas.nextElementSibling
+ tip.hidden=true
+ canvas.onpointermove=canvas.onpointerdown=e=>{
+  const pos=e.clientX-canvas.getBoundingClientRect().left
+  const r=rows.reduce((a,b)=>Math.abs(x(a)-pos)<Math.abs(x(b)-pos)?a:b)
+  tip.innerHTML='<b>'+esc(r.label)+'</b>'+keys.map(k=>'<br>'+labels[k]+' '+money(r[k])).join('')
+  tip.hidden=false
+  tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,x(r)+(x(r)>w/2?-tip.offsetWidth-8:8)))+'px'
+ }
+ canvas.onpointerleave=e=>{if(e.pointerType!=='touch')tip.hidden=true}
+}
+document.addEventListener('pointerdown',e=>document.querySelectorAll('.plot div').forEach(t=>t.hidden=true),true)
+function timeline(events,rows){
+ return (events||[]).map(([time,event])=>`<div class="event"><time>${time}</time><div>${esc(event)}</div></div>`).join('')+(rows.length?`<details><summary>Movimentações do fechamento</summary>${rows.map(r=>'<div class="item">'+esc(r.detalhe)+'</div>').join('')}</details>`:'')
+}
+function freshness(){
+ const stamp=days[dates[i]]?.atualizado_em
+ if(!stamp)return 'Fechamento diário'
+ const minutes=Math.max(0,Math.floor((Date.now()-Date.parse(stamp))/60000))
+ return minutes<1440?'Atualizado há '+minutes+' min':'Atualizado em '+short(dates[i])
+}
+
+const types=[...document.querySelectorAll('.types button')]
+let tipo='Tudo'
+try{tipo=types.find(b=>b.textContent===localStorage.getItem('radar.tipo'))?.textContent||tipo}catch{}
+for(const b of types)b.onclick=()=>{
+ tipo=b.textContent
+ try{localStorage.setItem('radar.tipo',tipo)}catch{}
+ choose(expert)
+}
+
+function totals(rows){
+ const sum=k=>rows.reduce((s,r)=>s+Math.round((r[k]??0)*100),0)/100
+ const gasto=sum('gasto'),fat=sum('fat'),vendas=sum('vendas')
+ return {gasto,fat,vendas,imposto:sum('imposto'),lucro:sum('lucro'),taxas:sum('taxas'),
+  roi:gasto?fat/gasto:null,cpa:vendas?gasto/vendas:null,ticket:vendas?fat/vendas:null}
+}
+function filteredDays(source){
+ for(const b of types){
+  const selected=b.textContent===tipo
+  b.classList.toggle('selected',selected)
+  b.setAttribute('aria-pressed',String(selected))
+ }
+ if(tipo==='Tudo')return source
+ const matches=x=>x.tipo===tipo
+ return Object.fromEntries(Object.entries(source).map(([date,d])=>{
+  const campanhas=(d.campanhas||[]).filter(matches)
+  const contas=(d.contas||[]).flatMap(a=>{
+   const rows=campanhas.filter(c=>c.conta===a.conta)
+   return rows.length?[{...a,...totals(rows)}]:[]
+  })
+  const horas=d.horas.filter(p=>p.porTipo?.[tipo]).map(p=>({hora:p.hora,...p.porTipo[tipo]}))
+  return [date,{...d,campanhas,contas,horas,resumo:totals(campanhas),
+   anuncios:(d.anuncios||[]).filter(matches),subidas:[],reprovados:(d.reprovados||[]).filter(matches)}]
+ }))
+}
+function splitSpend(rows){
+ const sale=totals(rows.filter(c=>c.tipo==='Venda')).gasto
+ const warm=totals(rows.filter(c=>c.tipo==='Aquecimento')).gasto
+ const bar=sale+warm?`<div class="split"><div style="width:${100*sale/(sale+warm)}%"></div></div>`:''
+ return bar+`<small class="parts"><span style="color:#62ffc6">Venda ${money(sale)}</span> · <span style="color:#ffb677">Aquecimento ${money(warm)}</span></small>`
+}
+
+const short=d=>d.slice(5).split('-').reverse().join('/')
+function view(v){full=v;render();window.scrollTo(0,0)}
+function move(n){if(dates[i+n]){i+=n;render()}}
+function render(){
+ observer.disconnect()
+ plots.clear()
+ if(i<0){$('#panel').textContent='Nenhum fechamento disponível';return}
+ const date=dates[i],d=days[date],{resumo:s,campanhas:c=[],contas:a=[],anuncios:ads=[],reprovados:r=[],subidas:u=[]}=d
+ const prev=Date.parse(date)-Date.parse(dates[i-1])===86400000?days[dates[i-1]].resumo:null
+ document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('selected',j===full))
+ $('.chips').innerHTML=dates.map((t,j)=>`<button onclick="move(${j-i})" class="${i===j?'selected':''}"><span class="${t===today?'today':''}">${t===today?'Hoje · ':''}${short(t)}</span>　<span class="${tone(days[t].resumo.lucro)}">${money(days[t].resumo.lucro)}</span></button>`).join('')
+ $('.chips').scrollLeft=$('.chips .selected').offsetLeft-$('.chips').offsetLeft-$('.chips').clientWidth/2+$('.chips .selected').clientWidth/2
+ document.querySelectorAll('.arrow').forEach((b,j)=>b.disabled=j?i===dates.length-1:i===0)
+ const metrics=['lucro','fat','gasto','imposto','vendas','roi','cpa','ticket'].map(k=>{
+ const delta=prev?.[k]!=null&&s[k]!=null?s[k]-prev[k]:null
+ return `<section class="${k==='lucro'?'hero '+(s[k]<0?'loss':''):''}"><small>${k==='imposto'?'Imposto Meta':labels[k]}</small><strong class="${k==='lucro'?tone(s[k]):k==='roi'&&s[k]!=null?tone(s[k]-1):''}">${val(s,k)}</strong>${k==="gasto"&&tipo==="Tudo"?splitSpend(c):""}${k==='imposto'&&s.gasto&&s.imposto!=null?`<small>${fmt(100*s.imposto/s.gasto)}% do gasto</small>`:''}${delta==null?'':`<small class="${['gasto','imposto'].includes(k)?'':tone(k==='cpa'?-delta:delta)}">${delta>0?'▲':delta<0?'▼':'='} ${['imposto','cpa','ticket'].includes(k)?money(Math.abs(delta)):fmt(Math.abs(delta))} vs. ontem</small>`}</section>`
+ }).join('')
+ const byBatch=groups(c,'leva'),byType=groups(c,'estrutura')
+ const pending=u.filter(x=>x.estrutura&&!byType.some(t=>t.name===x.estrutura)).map(x=>`<div class="item row"><b>${esc(x.estrutura)}</b><small>${fmt(x.quantidade)} · Sem resultado</small></div>`).join('')
+ const accounts=[...a].sort(profitOrder),active=accounts.filter(r=>r.gasto>0),idle=accounts.filter(r=>!(r.gasto>0))
+ const accountList=fn=>fn(active)+(idle.length?`<details><summary>${idle.length} ${idle.length===1?'conta':'contas'} sem gasto</summary>${fn(idle)}</details>`:'')
+ $('#fresh').textContent=freshness()
+ const sales=' gasto imposto vendas fat lucro roi'
+ const source='UTMify · BRL · limites USD com câmbio estimado R$ '+fmt(5.5)
+ const rejected=r.map(x=>`<div class="item">${x.quantidade!=null?`<b class="negative">${x.quantidade}${x.total!=null?' de '+fmt(x.total):''} · </b>`:''}${esc(x.detalhe||x.nome)}</div>`).join('')
+ const summary='<div class="grid">'+box('Levas · lucro',ranking(byBatch,true))+box('Estruturas',ranking(byType)+pending)+'</div>'+(active.length?matrix(c,byBatch,active):'')+hourly(d.horas)+chart()+
+ '<div class="grid">'+box('Contas · lucro',accountList(accountRows))+'<div>'+(!abade?box('Reprovados',rejected):'')+box('Anúncios vencedores',table([...ads].sort((a,b)=>b.roi-a.roi),'nome conta leva vendas roi gasto fat'))+'</div></div>'+(!abade?box('O que subiu e mudou',timeline(d.eventos,u)):'')
+ $('#panel').innerHTML=`<div class="intro row"><h1>${full?'Completo':'Resumo'} · ${short(date)}</h1><details class="tax"><summary>ⓘ Fontes</summary>
+ <small>${esc(source)}. O lucro já desconta o imposto da Meta. Faturamento e ROI usam a receita antes desse imposto. CPA = gasto por venda. Ticket = faturamento por venda. ${s.taxas?'Outras taxas de '+money(s.taxas)+' já descontadas.':''}</small></details></div><div class="grid metrics">${metrics}</div>`+
+ (full?chart()+box('Campanhas',table(c.map(x=>({...x,status:situation(x)})),'campanha conta leva estrutura'+sales+' resultado status'))+box('Contas',accountList(rows=>table(rows,'conta moeda limite'+sales+' status')))+box('Anúncios vencedores',table(ads,'nome conta leva'+sales))+(!abade?box('Reprovados',table(r,'nome conta leva quantidade total detalhe'))+box('Movimentações',table(u,'estrutura quantidade detalhe'))+(d.registro?'<section><details><summary>Registro original</summary>'+d.registro+'</details></section>':''):''):summary)
+ document.querySelectorAll('.plot canvas').forEach(el=>observer.observe(el))
+}
+setInterval(()=>{$('#fresh').textContent=freshness()},60000)
+let start
+document.addEventListener('touchstart',e=>start=e.target.closest('.t,.rail,nav,.plot')?null:e.touches[0],{passive:true})
+document.addEventListener('touchend',e=>{if(!start)return;const t=e.changedTouches[0],dx=t.clientX-start.clientX;if(Math.abs(dx)>65&&Math.abs(dx)>2*Math.abs(t.clientY-start.clientY))move(dx<0?1:-1)})
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)})
+let saved=0
+try{saved=Number(localStorage.getItem('pedro.expert.v2'))||0}catch{}
+loadData().then(()=>choose(saved>=0&&saved<dashboards.length?saved:0)).catch(()=>{$('#panel').textContent='Falha ao carregar dados'})
+setInterval(()=>loadData().then(()=>choose(expert)).catch(()=>{}),300000)
+</script></html>
