@@ -64,8 +64,8 @@ const esc=s=>String(s??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').rep
 const fmt=n=>n==null?'—':n.toLocaleString('pt-BR',{maximumFractionDigits:2})
 const money=n=>n==null?'—':'R$'+fmt(n), tone=n=>n>0?'positive':n<0?'negative':''
 const roi=n=>n==null?'—':fmt(n)+'×'
-const labels={cpa:'CPA',ticket:'Ticket médio',imposto:'Imposto',campanha:'Campanha',gasto:'Gasto',fat:'Faturamento',vendas:'Vendas',lucro:'Lucro',roi:'ROI',conta:'Conta',estrutura:'Estrutura',leva:'Leva',status:'Situação',nome:'Anúncio',resultado:'Resultado',limite:'Limite diário',moeda:'Moeda',detalhe:'Detalhe',quantidade:'Qtd.',total:'Total'}
-const val=(r,k)=>['gasto','fat','lucro','imposto','cpa','ticket'].includes(k)?money(r[k]):k==='roi'?roi(r[k]):esc(r[k])
+const labels={cpa:'CPA',ticket:'Ticket médio',imposto:'Imposto',campanha:'Campanha',gasto:'Gasto',fat:'Faturamento',vendas:'Vendas',lucro:'Lucro',roi:'ROI',conta:'Conta',estrutura:'Estrutura',leva:'Leva',status:'Situação',nome:'Anúncio',resultado:'Resultado',limite:'Limite diário',moeda:'Moeda',fuso:'Fuso',eur:'Gasto EUR',detalhe:'Detalhe',quantidade:'Qtd.',total:'Total'}
+const val=(r,k)=>['gasto','fat','lucro','imposto','cpa','ticket'].includes(k)?money(r[k]):k==='roi'?roi(r[k]):k==='eur'&&r[k]!=null?'€ '+fmt(r[k]):esc(r[k])
 const box=(title,body)=>`<section><h2>${title}</h2>${body||'<small>Sem registros.</small>'}</section>`
 function table(rows,fields){
  if(!rows.length)return ''
@@ -318,13 +318,13 @@ function render(){
  const accountList=fn=>fn(active)+(idle.length?`<details><summary>${idle.length} ${idle.length===1?'conta':'contas'} sem gasto</summary>${fn(idle)}</details>`:'')
  $('#fresh').textContent=freshness()
  const sales=' gasto imposto vendas fat lucro roi'
- const source='UTMify · BRL · limites USD com câmbio estimado R$ '+fmt(5.5)
+ const source='UTMify · BRL · limites USD com câmbio estimado R$ '+fmt(5.5)+(d.fuso?.cotacao?' · Dia no fuso de Brasília: contas I-topic (Madri, EUR) reagrupadas por hora e convertidas a R$ '+fmt(d.fuso.cotacao)+'/EUR (cotação da UTMify)':d.fuso?.erro?' · I-topic sem ajuste de fuso (dia de Madri)':'')
  const rejected=r.map(x=>`<div class="item">${x.quantidade!=null?`<b class="negative">${x.quantidade}${x.total!=null?' de '+fmt(x.total):''} · </b>`:''}${esc(x.detalhe||x.nome)}</div>`).join('')
  const summary='<div class="grid">'+box('Levas · lucro',ranking(byBatch,true))+box('Estruturas',ranking(byType)+pending)+'</div>'+(active.length?matrix(c,byBatch,active):'')+hourly(d.horas)+chart()+
  '<div class="grid">'+box('Contas · lucro',accountList(accountRows))+'<div>'+(!abade?box('Reprovados',rejected):'')+box('Anúncios vencedores',table([...ads].sort((a,b)=>b.roi-a.roi),'nome conta leva vendas roi gasto fat'))+'</div></div>'+(!abade?box('O que subiu e mudou',timeline(d.eventos,u)):'')
- $('#panel').innerHTML=`<div class="intro row"><h1>${full?'Completo':'Resumo'} · ${short(date)}</h1><details class="tax"><summary>ⓘ Fontes</summary>
+ $('#panel').innerHTML=`<div class="intro row"><h1>${full?'Completo':'Resumo'} · ${short(date)}${d.fuso?.cotacao?' <small>· fuso Brasília</small>':''}</h1><details class="tax"><summary>ⓘ Fontes</summary>
  <small>${esc(source)}. O lucro já desconta o imposto da Meta. Faturamento e ROI usam a receita antes desse imposto. CPA = gasto por venda. Ticket = faturamento por venda. ${s.taxas?'Outras taxas de '+money(s.taxas)+' já descontadas.':''}</small></details></div><div class="grid metrics">${metrics}</div>`+
- (full?chart()+box('Campanhas',table(c.map(x=>({...x,status:situation(x)})),'campanha conta leva estrutura'+sales+' resultado status'))+box('Contas',accountList(rows=>table(rows,'conta moeda limite'+sales+' status')))+box('Anúncios vencedores',table(ads,'nome conta leva'+sales))+(!abade?box('Reprovados',table(r,'nome conta leva quantidade total detalhe'))+box('Movimentações',table(u,'estrutura quantidade detalhe'))+(d.registro?'<section><details><summary>Registro original</summary>'+d.registro+'</details></section>':''):''):summary)
+ (full?chart()+box('Campanhas',table(c.map(x=>({...x,status:situation(x)})),'campanha conta leva estrutura'+sales+' resultado status'))+box('Contas',accountList(rows=>table(rows,'conta fuso eur moeda limite'+sales+' status')))+box('Anúncios vencedores',table(ads,'nome conta leva'+sales))+(!abade?box('Reprovados',table(r,'nome conta leva quantidade total detalhe'))+box('Movimentações',table(u,'estrutura quantidade detalhe'))+(d.registro?'<section><details><summary>Registro original</summary>'+d.registro+'</details></section>':''):''):summary)
  document.querySelectorAll('.plot canvas').forEach(el=>observer.observe(el))
 }
 setInterval(()=>{$('#fresh').textContent=freshness()},60000)
