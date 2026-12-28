@@ -1,0 +1,363 @@
+{
+ "dia": "2026-12-26",
+ "fuso": "America/Sao_Paulo",
+ "total_brl": 10829.15,
+ "experts": [
+  {
+   "expert": "Carlão",
+   "gasto_brl": 9484.06,
+   "contas": 3
+  },
+  {
+   "expert": "Agatha",
+   "gasto_brl": 1345.09,
+   "contas": 3
+  },
+  {
+   "expert": "Xicória",
+   "gasto_brl": 0,
+   "contas": 0
+  },
+  {
+   "expert": "Luísa Mota",
+   "gasto_brl": 0,
+   "contas": 0
+  },
+  {
+   "expert": "a definir",
+   "gasto_brl": 0,
+   "contas": 0
+  }
+ ],
+ "contas": [
+  {
+   "conta": "CA03 Itopic (carlao)",
+   "id": "act_2372577613014957",
+   "bm": "itopic",
+   "expert": "Carlão",
+   "moeda": "EUR",
+   "fuso": "Europe/Madrid",
+   "status": 1,
+   "gasto_moeda": 577.66,
+   "cotacao": 6.0418,
+   "gasto_brl": 3490.11
+  },
+  {
+   "conta": "CA19 Itopic (carlao)",
+   "id": "act_2019315291671929",
+   "bm": "itopic",
+   "expert": "Carlão",
+   "moeda": "EUR",
+   "fuso": "Europe/Madrid",
+   "status": 1,
+   "gasto_moeda": 572.49,
+   "cotacao": 6.0418,
+   "gasto_brl": 3458.87
+  },
+  {
+   "conta": "CA21 Itopic (carlao)",
+   "id": "act_3753533800915",
+   "bm": "itopic",
+   "expert": "Carlão",
+   "moeda": "EUR",
+   "fuso": "Europe/Madrid",
+   "status": 1,
+   "gasto_moeda": 419.59,
+   "cotacao": 6.0418,
+   "gasto_brl": 2535.08
+  },
+  {
+   "conta": "CA12 Itopic (agatha)",
+   "id": "act_954121348110359",
+   "bm": "itopic",
+   "expert": "Agatha",
+   "moeda": "EUR",
+   "fuso": "Europe/Madrid",
+   "status": 1,
+   "gasto_moeda": 113.89,
+   "cotacao": 6.0418,
+   "gasto_brl": 688.1
+  },
+  {
+   "conta": "CA11 Itopic (agatha)",
+   "id": "act_676214656618660",
+   "bm": "itopic",
+   "expert": "Agatha",
+   "moeda": "EUR",
+   "fuso": "Europe/Madrid",
+   "status": 1,
+   "gasto_moeda": 62.17,
+   "cotacao": 6.0418,
+   "gasto_brl": 375.62
+  },
+  {
+   "conta": "CA13 Itopic (agatha)",
+   "id": "act_2058332367770221",
+   "bm": "itopic",
+   "expert": "Agatha",
+   "moeda": "EUR",
+   "fuso": "Europe/Madrid",
+   "status": 1,
+   "gasto_moeda": 46.57,
+   "cotacao": 6.0418,
+   "gasto_brl": 281.37
+  },
+  {
+   "conta": "CA07 Itopic (carlao)",
+   "id": "act_2023334387936686",
+   "bm": "itopic",
+   "expert": "Carlão",
+   "moeda": "EUR",
+   "fuso": "Europe/Madrid",
+   "status": 1,
+   "gasto_moeda": 0,
+   "cotacao": 6.0418,
+   "gasto_brl": 0
+  },
+  {
+   "conta": "CA18 Itopic (carlao)",
+   "id": "act_2019315878338537",
+   "bm": "itopic",
+   "expert": "Carlão",
+   "moeda": "EUR",
+   "fuso": "Europe/Madrid",
+   "status": 3,
+   "gasto_moeda": 0,
+   "cotacao": 6.0418,
+   "gasto_brl": 0
+  },
+  {
+   "conta": "CA15 Itopic (xicoria)",
+   "id": "act_2019873834949408",
+   "bm": "itopic",
+   "expert": "Xicória",
+   "moeda": "EUR",
+   "fuso": "Europe/Madrid",
+   "status": 1,
+   "gasto_moeda": 0,
+   "cotacao": 6.0418,
+   "gasto_brl": 0
+  },
+  {
+   "conta": "CA20 Itopic (carlao)",
+   "id": "act_2019302001673258",
+   "bm": "itopic",
+   "expert": "Carlão",
+   "moeda": "EUR",
+   "fuso": "Europe/Madrid",
+   "status": 3,
+   "gasto_moeda": 0,
+   "cotacao": 6.0418,
+   "gasto_brl": 0
+  },
+  {
+   "conta": "CA09 Itopic (carlao)",
+   "id": "act_2019332318336893",
+   "bm": "itopic",
+   "expert": "Carlão",
+   "moeda": "EUR",
+   "fuso": "Europe/Madrid",
+   "status": 1,
+   "gasto_moeda": 0,
+   "cotacao": 6.0418,
+   "gasto_brl": 0
+  },
+  {
+   "conta": "CA17 Itopic (luiza mota)",
+   "id": "act_2019323278337797",
+   "bm": "itopic",
+   "expert": "Luísa Mota",
+   "moeda": "EUR",
+   "fuso": "Europe/Madrid",
+   "status": 1,
+   "gasto_moeda": 0,
+   "cotacao": 6.0418,
+   "gasto_brl": 0
+  },
+  {
+   "conta": "CA14 Itopic (xicoria)",
+   "id": "act_2023334697936655",
+   "bm": "itopic",
+   "expert": "Xicória",
+   "moeda": "EUR",
+   "fuso": "Europe/Madrid",
+   "status": 1,
+   "gasto_moeda": 0,
+   "cotacao": 6.0418,
+   "gasto_brl": 0
+  },
+  {
+   "conta": "CA08 Itopic (carlao)",
+   "id": "act_2019884991614959",
+   "bm": "itopic",
+   "expert": "Carlão",
+   "moeda": "EUR",
+   "fuso": "Europe/Madrid",
+   "status": 1,
+   "gasto_moeda": 0,
+   "cotacao": 6.0418,
+   "gasto_brl": 0
+  },
+  {
+   "conta": "CA06 Itopic (carlao)",
+   "id": "act_1022559304587100",
+   "bm": "itopic",
+   "expert": "Carlão",
+   "moeda": "EUR",
+   "fuso": "Europe/Madrid",
+   "status": 2,
+   "gasto_moeda": 0,
+   "cotacao": 6.0418,
+   "gasto_brl": 0
+  },
+  {
+   "conta": "CA05 Itopic (carlao)",
+   "id": "act_342880246524779",
+   "bm": "itopic",
+   "expert": "Carlão",
+   "moeda": "EUR",
+   "fuso": "Europe/Madrid",
+   "status": 1,
+   "gasto_moeda": 0,
+   "cotacao": 6.0418,
+   "gasto_brl": 0
+  },
+  {
+   "conta": "CA04 Itopic (carlao)",
+   "id": "act_418531092048522",
+   "bm": "itopic",
+   "expert": "Carlão",
+   "moeda": "EUR",
+   "fuso": "Europe/Madrid",
+   "status": 1,
+   "gasto_moeda": 0,
+   "cotacao": 6.0418,
+   "gasto_brl": 0
+  },
+  {
+   "conta": "Inativa - Ángel López Naranjo",
+   "id": "act_708204842962434",
+   "bm": "itopic",
+   "expert": "a definir",
+   "moeda": "EUR",
+   "fuso": "Europe/Madrid",
+   "status": 101,
+   "gasto_moeda": 0,
+   "cotacao": 6.0418,
+   "gasto_brl": 0
+  },
+  {
+   "conta": "CA02 Itopic (carlao)",
+   "id": "act_2559949607569261",
+   "bm": "itopic",
+   "expert": "Carlão",
+   "moeda": "EUR",
+   "fuso": "Europe/Madrid",
+   "status": 1,
+   "gasto_moeda": 0,
+   "cotacao": 6.0418,
+   "gasto_brl": 0
+  },
+  {
+   "conta": "Inativa - ARTIO",
+   "id": "act_477686853142621",
+   "bm": "itopic",
+   "expert": "a definir",
+   "moeda": "EUR",
+   "fuso": "Europe/Madrid",
+   "status": 101,
+   "gasto_moeda": 0,
+   "cotacao": 6.0418,
+   "gasto_brl": 0
+  },
+  {
+   "conta": "CA16 Itopic (luiza mota)",
+   "id": "act_703398430475128",
+   "bm": "itopic",
+   "expert": "Luísa Mota",
+   "moeda": "EUR",
+   "fuso": "Europe/Madrid",
+   "status": 1,
+   "gasto_moeda": 0,
+   "cotacao": 6.0418,
+   "gasto_brl": 0
+  },
+  {
+   "conta": "Inativa - HerbalOfertas",
+   "id": "act_3403416446409072",
+   "bm": "itopic",
+   "expert": "a definir",
+   "moeda": "EUR",
+   "fuso": "Europe/Madrid",
+   "status": 3,
+   "gasto_moeda": 0,
+   "cotacao": 6.0418,
+   "gasto_brl": 0
+  },
+  {
+   "conta": "CA01 Itopic (carlao)",
+   "id": "act_238446327967835",
+   "bm": "itopic",
+   "expert": "Carlão",
+   "moeda": "EUR",
+   "fuso": "Europe/Madrid",
+   "status": 1,
+   "gasto_moeda": 0,
+   "cotacao": 6.0418,
+   "gasto_brl": 0
+  },
+  {
+   "conta": "CA10 Itopic (carlao)",
+   "id": "act_1115097162336281",
+   "bm": "itopic",
+   "expert": "Carlão",
+   "moeda": "EUR",
+   "fuso": "Europe/Madrid",
+   "status": 1,
+   "gasto_moeda": 0,
+   "cotacao": 6.0418,
+   "gasto_brl": 0
+  },
+  {
+   "conta": "CA24 Itopic",
+   "id": "act_2060871717874767",
+   "bm": "itopic",
+   "expert": "a definir",
+   "moeda": "USD",
+   "fuso": "America/New_York",
+   "status": 2,
+   "gasto_moeda": 0,
+   "cotacao": 5.6492,
+   "gasto_brl": 0
+  },
+  {
+   "conta": "CA23 Itopic",
+   "id": "act_1164521076356820",
+   "bm": "itopic",
+   "expert": "a definir",
+   "moeda": "USD",
+   "fuso": "America/New_York",
+   "status": 1,
+   "gasto_moeda": 0,
+   "cotacao": 5.6492,
+   "gasto_brl": 0
+  },
+  {
+   "conta": "CA22 Itopic",
+   "id": "act_2731989513881606",
+   "bm": "itopic",
+   "expert": "a definir",
+   "moeda": "USD",
+   "fuso": "America/New_York",
+   "status": 1,
+   "gasto_moeda": 0,
+   "cotacao": 5.6492,
+   "gasto_brl": 0
+  }
+ ],
+ "bms": [
+  "itopic"
+ ],
+ "erros": [],
+ "atualizado_em": "2026-12-28T00:22:07.845Z"
+}

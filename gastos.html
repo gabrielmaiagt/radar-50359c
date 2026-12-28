@@ -1,0 +1,13 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Gastos · Pedro</title>
+<style>body{font:15px system-ui;margin:0;background:#0f1115;color:#e8e8e8}main{max-width:900px;margin:auto;padding:16px}h1{font-size:20px}select{font:inherit;padding:6px;background:#1b1e25;color:inherit;border:1px solid #333;border-radius:6px}.cards{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.c{background:#1b1e25;border-radius:10px;padding:10px 14px;min-width:130px}.c b{display:block;font-size:18px}table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px;border-bottom:1px solid #262a33;text-align:left}td.n,th.n{text-align:right}small{color:#999}</style></head>
+<body><main><h1>Gasto por expert e por conta <small>(dia de Brasília, BRL)</small></h1>
+<select id="d"></select> <small id="u"></small><div class="cards" id="e"></div><table id="t"></table><p><small id="x"></small></p></main>
+<script>
+const f=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';')
+async function show(day){const r=await (await fetch('data/gastos/'+day+'.json?'+Date.now())).json()
+u.textContent='atualizado '+new Date(r.atualizado_em).toLocaleString('pt-BR')
+e.innerHTML=`<div class="c">Total<b>${f(r.total_brl)}</b></div>`+r.experts.map(x=>`<div class="c">${esc(x.expert)}<b>${f(x.gasto_brl)}</b><small>${x.contas} conta(s) com gasto</small></div>`).join('')
+t.innerHTML='<tr><th>Conta</th><th>Expert</th><th class="n">Moeda</th><th class="n">BRL</th></tr>'+r.contas.filter(c=>c.gasto_brl>0).map(c=>`<tr><td>${esc(c.conta)}</td><td>${esc(c.expert)}</td><td class="n">${esc(c.moeda)} ${c.gasto_moeda.toFixed(2)}</td><td class="n">${f(c.gasto_brl)}</td></tr>`).join('')
+x.textContent=(r.erros.length?'Erros: '+r.erros.join(' | ')+' · ':'')+'Contas lidas: '+r.contas.length}
+(async()=>{const ds=(await (await fetch('data/gastos/index.json?'+Date.now())).json()).reverse();d.innerHTML=ds.map(x=>`<option>${x}</option>`).join('');d.onchange=()=>show(d.value);show(ds[0])})()
+</script></body></html>
