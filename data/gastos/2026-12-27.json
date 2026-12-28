@@ -6,31 +6,94 @@
   {
    "expert": "Carlão",
    "gasto_brl": 633.6,
-   "contas": 1
+   "contas": 1,
+   "sem_acesso": 1,
+   "utm_gasto": 1670.5,
+   "utm_fat": 13842.61,
+   "utm_lucro": 12172.11,
+   "utm_roi": 8.286526163762822,
+   "utm_vendas": 288
   },
   {
    "expert": "Agatha",
    "gasto_brl": 119.08,
-   "contas": 1
+   "contas": 1,
+   "sem_acesso": 0,
+   "utm_gasto": 4991.79,
+   "utm_fat": 5995.63,
+   "utm_lucro": 1003.84,
+   "utm_roi": 1.2010972931179669,
+   "utm_vendas": 66
   },
   {
    "expert": "Xicória",
    "gasto_brl": 0,
-   "contas": 0
+   "contas": 0,
+   "sem_acesso": 3,
+   "utm_gasto": 126.9,
+   "utm_fat": 0,
+   "utm_lucro": -126.9,
+   "utm_roi": 0,
+   "utm_vendas": 0
   },
   {
    "expert": "Luísa Mota",
    "gasto_brl": 0,
-   "contas": 0
+   "contas": 0,
+   "sem_acesso": 1
   },
   {
    "expert": "a definir",
    "gasto_brl": 0,
-   "contas": 0
+   "contas": 0,
+   "sem_acesso": 4
+  },
+  {
+   "expert": "Johann",
+   "gasto_brl": 0,
+   "contas": 0,
+   "sem_acesso": 2,
+   "utm_gasto": 0,
+   "utm_fat": 373.16,
+   "utm_lucro": 373.16,
+   "utm_roi": null,
+   "utm_vendas": 9
   }
  ],
+ "utmify": {
+  "Carlão": {
+   "utm_gasto": 1670.5,
+   "utm_fat": 13842.61,
+   "utm_lucro": 12172.11,
+   "utm_roi": 8.286526163762822,
+   "utm_vendas": 288
+  },
+  "Agatha": {
+   "utm_gasto": 4991.79,
+   "utm_fat": 5995.63,
+   "utm_lucro": 1003.84,
+   "utm_roi": 1.2010972931179669,
+   "utm_vendas": 66
+  },
+  "Xicória": {
+   "utm_gasto": 126.9,
+   "utm_fat": 0,
+   "utm_lucro": -126.9,
+   "utm_roi": 0,
+   "utm_vendas": 0
+  },
+  "Johann": {
+   "utm_gasto": 0,
+   "utm_fat": 373.16,
+   "utm_lucro": 373.16,
+   "utm_roi": null,
+   "utm_vendas": 9
+  }
+ },
  "contas": [
   {
+   "ativas": 597,
+   "acesso": true,
    "conta": "CA19 Itopic (carlao)",
    "id": "act_2019315291671929",
    "bm": "itopic",
@@ -43,6 +106,8 @@
    "gasto_brl": 633.6
   },
   {
+   "ativas": 89,
+   "acesso": true,
    "conta": "CA12 Itopic (agatha)",
    "id": "act_954121348110359",
    "bm": "itopic",
@@ -55,6 +120,8 @@
    "gasto_brl": 119.08
   },
   {
+   "ativas": 2101,
+   "acesso": true,
    "conta": "CA21 Itopic (carlao)",
    "id": "act_3753533800915",
    "bm": "itopic",
@@ -67,6 +134,8 @@
    "gasto_brl": 0
   },
   {
+   "ativas": 460,
+   "acesso": true,
    "conta": "CA07 Itopic (carlao)",
    "id": "act_2023334387936686",
    "bm": "itopic",
@@ -79,6 +148,8 @@
    "gasto_brl": 0
   },
   {
+   "ativas": 520,
+   "acesso": true,
    "conta": "CA18 Itopic (carlao)",
    "id": "act_2019315878338537",
    "bm": "itopic",
@@ -91,6 +162,8 @@
    "gasto_brl": 0
   },
   {
+   "ativas": 593,
+   "acesso": true,
    "conta": "CA15 Itopic (xicoria)",
    "id": "act_2019873834949408",
    "bm": "itopic",
@@ -103,6 +176,8 @@
    "gasto_brl": 0
   },
   {
+   "ativas": 66,
+   "acesso": true,
    "conta": "CA20 Itopic (carlao)",
    "id": "act_2019302001673258",
    "bm": "itopic",
@@ -115,6 +190,8 @@
    "gasto_brl": 0
   },
   {
+   "ativas": 48,
+   "acesso": true,
    "conta": "CA09 Itopic (carlao)",
    "id": "act_2019332318336893",
    "bm": "itopic",
@@ -127,6 +204,8 @@
    "gasto_brl": 0
   },
   {
+   "ativas": 22,
+   "acesso": true,
    "conta": "CA17 Itopic (luiza mota)",
    "id": "act_2019323278337797",
    "bm": "itopic",
@@ -139,6 +218,8 @@
    "gasto_brl": 0
   },
   {
+   "ativas": 658,
+   "acesso": true,
    "conta": "CA14 Itopic (xicoria)",
    "id": "act_2023334697936655",
    "bm": "itopic",
@@ -151,6 +232,8 @@
    "gasto_brl": 0
   },
   {
+   "ativas": 20,
+   "acesso": true,
    "conta": "CA13 Itopic (agatha)",
    "id": "act_2058332367770221",
    "bm": "itopic",
@@ -163,6 +246,8 @@
    "gasto_brl": 0
   },
   {
+   "ativas": 46,
+   "acesso": true,
    "conta": "CA08 Itopic (carlao)",
    "id": "act_2019884991614959",
    "bm": "itopic",
@@ -175,6 +260,8 @@
    "gasto_brl": 0
   },
   {
+   "ativas": 139,
+   "acesso": true,
    "conta": "CA06 Itopic (carlao)",
    "id": "act_1022559304587100",
    "bm": "itopic",
@@ -187,6 +274,8 @@
    "gasto_brl": 0
   },
   {
+   "ativas": 109,
+   "acesso": true,
    "conta": "CA05 Itopic (carlao)",
    "id": "act_342880246524779",
    "bm": "itopic",
@@ -199,6 +288,8 @@
    "gasto_brl": 0
   },
   {
+   "ativas": 21,
+   "acesso": true,
    "conta": "CA04 Itopic (carlao)",
    "id": "act_418531092048522",
    "bm": "itopic",
@@ -211,6 +302,8 @@
    "gasto_brl": 0
   },
   {
+   "ativas": 8,
+   "acesso": true,
    "conta": "Inativa - Ángel López Naranjo",
    "id": "act_708204842962434",
    "bm": "itopic",
@@ -223,6 +316,8 @@
    "gasto_brl": 0
   },
   {
+   "ativas": 30,
+   "acesso": true,
    "conta": "CA03 Itopic (carlao)",
    "id": "act_2372577613014957",
    "bm": "itopic",
@@ -235,6 +330,8 @@
    "gasto_brl": 0
   },
   {
+   "ativas": 39,
+   "acesso": true,
    "conta": "CA02 Itopic (carlao)",
    "id": "act_2559949607569261",
    "bm": "itopic",
@@ -247,6 +344,8 @@
    "gasto_brl": 0
   },
   {
+   "ativas": 36,
+   "acesso": true,
    "conta": "Inativa - ARTIO",
    "id": "act_477686853142621",
    "bm": "itopic",
@@ -259,6 +358,8 @@
    "gasto_brl": 0
   },
   {
+   "ativas": 67,
+   "acesso": true,
    "conta": "CA16 Itopic (luiza mota)",
    "id": "act_703398430475128",
    "bm": "itopic",
@@ -271,6 +372,8 @@
    "gasto_brl": 0
   },
   {
+   "ativas": 0,
+   "acesso": true,
    "conta": "Inativa - HerbalOfertas",
    "id": "act_3403416446409072",
    "bm": "itopic",
@@ -283,6 +386,8 @@
    "gasto_brl": 0
   },
   {
+   "ativas": 1,
+   "acesso": true,
    "conta": "CA11 Itopic (agatha)",
    "id": "act_676214656618660",
    "bm": "itopic",
@@ -295,6 +400,8 @@
    "gasto_brl": 0
   },
   {
+   "ativas": 18,
+   "acesso": true,
    "conta": "CA01 Itopic (carlao)",
    "id": "act_238446327967835",
    "bm": "itopic",
@@ -307,6 +414,8 @@
    "gasto_brl": 0
   },
   {
+   "ativas": 18,
+   "acesso": true,
    "conta": "CA10 Itopic (carlao)",
    "id": "act_1115097162336281",
    "bm": "itopic",
@@ -319,6 +428,8 @@
    "gasto_brl": 0
   },
   {
+   "ativas": 0,
+   "acesso": true,
    "conta": "CA24 Itopic",
    "id": "act_2060871717874767",
    "bm": "itopic",
@@ -331,6 +442,8 @@
    "gasto_brl": 0
   },
   {
+   "ativas": 0,
+   "acesso": true,
    "conta": "CA23 Itopic",
    "id": "act_1164521076356820",
    "bm": "itopic",
@@ -343,6 +456,8 @@
    "gasto_brl": 0
   },
   {
+   "ativas": 0,
+   "acesso": true,
    "conta": "CA22 Itopic",
    "id": "act_2731989513881606",
    "bm": "itopic",
@@ -353,11 +468,99 @@
    "gasto_moeda": 0,
    "cotacao": 5.6492,
    "gasto_brl": 0
+  },
+  {
+   "conta": "CA01 rockwell USD (xico)",
+   "bm": "rockwell",
+   "expert": "Xicória",
+   "acesso": false,
+   "gasto_brl": 0,
+   "gasto_moeda": 0
+  },
+  {
+   "conta": "CA02 rockwell USD (johann)",
+   "bm": "rockwell",
+   "expert": "Johann",
+   "acesso": false,
+   "gasto_brl": 0,
+   "gasto_moeda": 0
+  },
+  {
+   "conta": "CA03 rockwell USD (johann)",
+   "bm": "rockwell",
+   "expert": "Johann",
+   "acesso": false,
+   "gasto_brl": 0,
+   "gasto_moeda": 0
+  },
+  {
+   "conta": "ca2 xico",
+   "bm": "rockwell",
+   "expert": "Xicória",
+   "acesso": false,
+   "gasto_brl": 0,
+   "gasto_moeda": 0
+  },
+  {
+   "conta": "CA - XICORIA | CONSUTORIA",
+   "bm": "rockwell",
+   "expert": "Xicória",
+   "acesso": false,
+   "gasto_brl": 0,
+   "gasto_moeda": 0
+  },
+  {
+   "conta": "HT 8547 (carlao)",
+   "bm": "rockwell",
+   "expert": "Carlão",
+   "acesso": false,
+   "gasto_brl": 0,
+   "gasto_moeda": 0
+  },
+  {
+   "conta": "HT 8151 (luiza mota)",
+   "bm": "rockwell",
+   "expert": "Luísa Mota",
+   "acesso": false,
+   "gasto_brl": 0,
+   "gasto_moeda": 0
+  },
+  {
+   "conta": "Cervicala",
+   "bm": "rockwell",
+   "expert": "a definir",
+   "acesso": false,
+   "gasto_brl": 0,
+   "gasto_moeda": 0
+  },
+  {
+   "conta": "Cervicala 2",
+   "bm": "rockwell",
+   "expert": "a definir",
+   "acesso": false,
+   "gasto_brl": 0,
+   "gasto_moeda": 0
+  },
+  {
+   "conta": "BM 06",
+   "bm": "paizao",
+   "expert": "a definir",
+   "acesso": false,
+   "gasto_brl": 0,
+   "gasto_moeda": 0
+  },
+  {
+   "conta": "CA App Paizão",
+   "bm": "paizao",
+   "expert": "a definir",
+   "acesso": false,
+   "gasto_brl": 0,
+   "gasto_moeda": 0
   }
  ],
  "bms": [
   "itopic"
  ],
  "erros": [],
- "atualizado_em": "2026-12-28T00:22:07.755Z"
+ "atualizado_em": "2026-12-28T01:02:28.576Z"
 }

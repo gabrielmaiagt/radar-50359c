@@ -1,13 +1,63 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Gastos · Pedro</title>
-<style>body{font:15px system-ui;margin:0;background:#0f1115;color:#e8e8e8}main{max-width:900px;margin:auto;padding:16px}h1{font-size:20px}select{font:inherit;padding:6px;background:#1b1e25;color:inherit;border:1px solid #333;border-radius:6px}.cards{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.c{background:#1b1e25;border-radius:10px;padding:10px 14px;min-width:130px}.c b{display:block;font-size:18px}table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px;border-bottom:1px solid #262a33;text-align:left}td.n,th.n{text-align:right}small{color:#999}</style></head>
-<body><main><h1>Gasto por expert e por conta <small>(dia de Brasília, BRL)</small></h1>
-<select id="d"></select> <small id="u"></small><div class="cards" id="e"></div><table id="t"></table><p><small id="x"></small></p></main>
+<style>
+body{font:14px system-ui,-apple-system,sans-serif;margin:0;background:#0f1115;color:#e8e8e8}
+main{max-width:1100px;margin:auto;padding:16px}
+h1{font-size:20px;margin:4px 0}h2{font-size:15px;margin:22px 0 8px;color:#cfd3dc}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+select{font:inherit;padding:6px 10px;background:#1b1e25;color:inherit;border:1px solid #333;border-radius:6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0}
+.c{background:#1b1e25;border-radius:10px;padding:12px 14px}.c span{color:#9aa0aa;font-size:12px}.c b{display:block;font-size:20px;margin-top:4px}
+.box{background:#151820;border-radius:10px;padding:6px 10px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:7px 6px;border-bottom:1px solid #232733;text-align:left;white-space:nowrap}
+th{color:#9aa0aa;font-weight:500}td.n,th.n{text-align:right}tr.off td{color:#777}
+.pos{color:#4ade80}.neg{color:#f87171}.tag{font-size:11px;padding:2px 6px;border-radius:4px;background:#3b2f12;color:#fbbf24}
+.tag.ok{background:#12301f;color:#4ade80}.tag.bad{background:#3a1515;color:#f87171}
+small,.note{color:#8a909c;font-size:12px}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin-top:6px}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+svg text{fill:#9aa0aa;font-size:11px}
+</style></head>
+<body><main>
+<div class="top"><h1>Gasto por expert e por conta</h1><select id="d"></select><small id="u"></small></div>
+<div class="note">Dia de Brasília, em BRL (gasto Meta pelos tokens dos system users; câmbio BCE do dia). Faturamento/lucro/ROI = UTMify por dashboard.</div>
+<div class="cards" id="cards"></div>
+<h2>Por expert</h2><div class="box"><table id="te"></table></div>
+<h2>Últimos 7 dias por expert (gasto Meta, BRL)</h2><div class="box"><div id="ch"></div><div class="legend" id="lg"></div></div>
+<h2>Por conta</h2><div class="box"><table id="tc"></table></div>
+<p class="note" id="x"></p>
+</main>
 <script>
-const f=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';')
-async function show(day){const r=await (await fetch('data/gastos/'+day+'.json?'+Date.now())).json()
-u.textContent='atualizado '+new Date(r.atualizado_em).toLocaleString('pt-BR')
-e.innerHTML=`<div class="c">Total<b>${f(r.total_brl)}</b></div>`+r.experts.map(x=>`<div class="c">${esc(x.expert)}<b>${f(x.gasto_brl)}</b><small>${x.contas} conta(s) com gasto</small></div>`).join('')
-t.innerHTML='<tr><th>Conta</th><th>Expert</th><th class="n">Moeda</th><th class="n">BRL</th></tr>'+r.contas.filter(c=>c.gasto_brl>0).map(c=>`<tr><td>${esc(c.conta)}</td><td>${esc(c.expert)}</td><td class="n">${esc(c.moeda)} ${c.gasto_moeda.toFixed(2)}</td><td class="n">${f(c.gasto_brl)}</td></tr>`).join('')
-x.textContent=(r.erros.length?'Erros: '+r.erros.join(' | ')+' · ':'')+'Contas lidas: '+r.contas.length}
-(async()=>{const ds=(await (await fetch('data/gastos/index.json?'+Date.now())).json()).reverse();d.innerHTML=ds.map(x=>`<option>${x}</option>`).join('');d.onchange=()=>show(d.value);show(ds[0])})()
+const f=v=>v==null?'—':'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),tone=v=>v==null?'':v>=0?'pos':'neg'
+const roi=v=>v==null?'—':v.toFixed(2)
+const COL={'Carlão':'#60a5fa','Agatha':'#f472b6','Xicória':'#34d399','Luísa Mota':'#fbbf24','Johann':'#a78bfa','HT':'#fb923c','Figurinhas':'#22d3ee','a definir':'#9ca3af'}
+const ST={1:['ativa','ok'],2:['desativada','bad'],3:['pagamento pendente','bad'],7:['em análise',''],9:['carência',''],100:['fechando','bad'],101:['fechada','bad']}
+const BM={itopic:'I-topic',rockwell:'Rockwell',paizao:'Paizão'}
+let days=[],cache={}
+const load=async d=>cache[d]??=await (await fetch('data/gastos/'+d+'.json?'+Date.now())).json()
+async function show(day){
+ const r=await load(day),U=r.utmify||{}
+ u.textContent='atualizado '+new Date(r.atualizado_em).toLocaleString('pt-BR')
+ const fat=Object.values(U).reduce((s,x)=>s+(x.utm_fat||0),0),ug=Object.values(U).reduce((s,x)=>s+(x.utm_gasto||0),0),luc=Object.values(U).reduce((s,x)=>s+(x.utm_lucro||0),0)
+ const comG=r.contas.filter(c=>c.gasto_brl>0).length,sem=r.contas.filter(c=>c.acesso===false).length
+ cards.innerHTML=[['Gasto Meta (contas com token)',f(r.total_brl)],['Gasto UTMify',f(ug)],['Faturamento UTMify',f(fat)],['Lucro UTMify',`<span class="${tone(luc)}" style="font-size:inherit;color:">${f(luc)}</span>`],['ROI UTMify',roi(ug?fat/ug:null)],['Contas com gasto',comG+' de '+r.contas.filter(c=>c.acesso!==false).length],['Sem acesso ainda',sem+' contas']].map(([a,b])=>`<div class="c"><span>${a}</span><b>${b}</b></div>`).join('')
+ te.innerHTML='<tr><th>Expert</th><th class="n">Gasto Meta</th><th class="n">Contas c/ gasto</th><th class="n">Sem acesso</th><th class="n">Gasto UTMify</th><th class="n">Faturamento</th><th class="n">Vendas</th><th class="n">Lucro</th><th class="n">ROI</th></tr>'+
+  r.experts.map(e=>`<tr><td><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${COL[e.expert]||'#888'};margin-right:6px"></i>${esc(e.expert)}</td><td class="n">${f(e.gasto_brl)}</td><td class="n">${e.contas}</td><td class="n">${e.sem_acesso?`<span class="tag">${e.sem_acesso}</span>`:'0'}</td><td class="n">${f(e.utm_gasto)}</td><td class="n">${f(e.utm_fat)}</td><td class="n">${e.utm_vendas??'—'}</td><td class="n ${tone(e.utm_lucro)}">${f(e.utm_lucro)}</td><td class="n">${roi(e.utm_roi)}</td></tr>`).join('')
+ const rows=[...r.contas].sort((a,b)=>(b.acesso!==false)-(a.acesso!==false)||b.gasto_brl-a.gasto_brl||a.conta.localeCompare(b.conta,'pt',{numeric:true}))
+ tc.innerHTML='<tr><th>Conta</th><th>Expert</th><th>BM</th><th>Status</th><th class="n">Camp. ativas</th><th class="n">Gasto (moeda)</th><th class="n">Gasto BRL</th></tr>'+rows.map(c=>{
+  if(c.acesso===false)return `<tr class="off"><td>${esc(c.conta)}</td><td>${esc(c.expert)}</td><td>${esc(BM[c.bm]||c.bm)}</td><td><span class="tag">sem acesso ainda</span></td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>`
+  const s=ST[c.status]||[String(c.status),'']
+  return `<tr class="${c.gasto_brl>0?'':'off'}"><td>${esc(c.conta)}</td><td>${esc(c.expert)}</td><td>${esc(BM[c.bm]||c.bm)}</td><td><span class="tag ${s[1]}">${s[0]}</span></td><td class="n">${c.ativas??'—'}</td><td class="n">${esc(c.moeda)} ${c.gasto_moeda.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}</td><td class="n">${f(c.gasto_brl)}</td></tr>`}).join('')
+ x.textContent=(r.erros?.length?'Erros: '+r.erros.join(' | ')+' · ':'')+'"Sem acesso ainda" = conta já atribuída ao system user, mas a BM (Rockwell/Paizão) ainda não tem token. UTMify: pedro bala = Carlão (inclui HT 8151 e renovações), famous = Agatha, xique = Xicória, pedro bala 2 = Johann.'
+}
+async function chart(){
+ const last=days.slice(0,7).reverse(),data=await Promise.all(last.map(load))
+ const ex=[...new Set(data.flatMap(d=>d.experts.filter(e=>e.gasto_brl>0).map(e=>e.expert)))]
+ const tot=data.map(d=>d.total_brl),max=Math.max(1,...tot),W=Math.max(420,last.length*110),H=220,bw=Math.min(60,(W-60)/last.length-20)
+ let s=`<svg viewBox="0 0 ${W} ${H+30}" width="100%" height="${H+30}">`
+ for(let k=0;k<=4;k++){const y=10+H-H*k/4;s+=`<line x1="50" x2="${W}" y1="${y}" y2="${y}" stroke="#232733"/><text x="44" y="${y+4}" text-anchor="end">${Math.round(max*k/4/1000)}k</text>`}
+ data.forEach((d,i)=>{let y=10+H;const x=60+i*((W-60)/last.length)
+  for(const e of ex){const v=d.experts.find(z=>z.expert===e)?.gasto_brl||0,h=H*v/max;y-=h;if(h>0)s+=`<rect x="${x}" y="${y}" width="${bw}" height="${h}" fill="${COL[e]||'#888'}"><title>${e} ${f(v)}</title></rect>`}
+  s+=`<text x="${x+bw/2}" y="${y-4}" text-anchor="middle">${(d.total_brl/1000).toFixed(1)}k</text><text x="${x+bw/2}" y="${H+26}" text-anchor="middle">${d.dia.slice(8)}/${d.dia.slice(5,7)}</text>`})
+ ch.innerHTML=s+'</svg>';lg.innerHTML=ex.map(e=>`<span><i style="background:${COL[e]||'#888'}"></i>${esc(e)}</span>`).join('')
+}
+(async()=>{days=(await (await fetch('data/gastos/index.json?'+Date.now())).json()).reverse();d.innerHTML=days.map(x=>`<option>${x}</option>`).join('');d.onchange=()=>show(d.value);await show(days[0]);chart()})()
 </script></body></html>
