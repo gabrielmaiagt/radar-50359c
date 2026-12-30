@@ -1,0 +1,82 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111418" media="(prefers-color-scheme: dark)">
+<title>Gestor · Resumo (mockup)</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#14181f;--mut:#667085;--line:#e4e7ec;--pos:#0f7b4a;--neg:#c0362c;
+--pos-bg:#e7f5ee;--neg-bg:#fcebea;--c1:#2f6fd6;--c2:#b4549a}
+@media (prefers-color-scheme:dark){:root{--bg:#111418;--card:#1a1f26;--ink:#eef1f5;--mut:#98a2b3;--line:#2a313b;
+--pos:#3fc283;--neg:#f2675c;--pos-bg:#123526;--neg-bg:#3a1a18;--c1:#6b9cf0;--c2:#e07fc4}}
+*{box-sizing:border-box;margin:0}
+body{font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);
+padding:calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 84px);max-width:520px;margin:auto;
+font-variant-numeric:tabular-nums}
+.top{display:flex;justify-content:space-between;align-items:baseline;color:var(--mut);font-size:13px}
+.hero{padding:18px 4px 14px} .hero p{color:var(--mut);font-size:14px}
+.hero .big{font-size:44px;font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:2px 0 6px}
+.pos{color:var(--pos)} .neg{color:var(--neg)}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.strip div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.strip span{display:block;color:var(--mut);font-size:12px} .strip b{font-size:17px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.card header{display:flex;align-items:center;gap:8px} .card h2{font-size:16px;flex:1}
+.dot{width:10px;height:10px;border-radius:50%}
+.roi{font-size:13px;font-weight:600;padding:3px 8px;border-radius:99px} .roi.pos{background:var(--pos-bg)} .roi.neg{background:var(--neg-bg)}
+.card .big{font-size:30px;font-weight:700;margin:6px 0 10px;letter-spacing:-.01em}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+dt{color:var(--mut);font-size:12px} dd{font-weight:600} small{color:var(--mut);font-weight:400}
+.ads{list-style:none;padding:0;margin-top:10px;display:grid;gap:6px}
+.ads li{display:grid;grid-template-columns:48px 1fr auto;gap:8px;font-size:13px;align-items:baseline}
+.ads span{color:var(--mut)} .ads b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .ads em{font-style:normal;font-weight:600}
+.note{font-size:12px;color:var(--mut);margin-top:8px}
+h3{font-size:15px;margin:0 0 8px} .sub{color:var(--mut);font-size:12px;margin:-4px 0 8px}
+svg{width:100%;height:auto;display:block} .grid{stroke:var(--line)} .zero{stroke:var(--mut);stroke-dasharray:3 3}
+.ax{font-size:10px;fill:var(--mut)} .lab{font-size:11px;font-weight:600}
+.bars{display:grid;grid-template-columns:repeat(24,1fr);gap:2px;height:70px;align-items:end}
+.b{height:100%;display:flex;flex-direction:column;justify-content:flex-end} .b i{display:block;border-radius:2px 2px 0 0}
+.hx{display:flex;justify-content:space-between;font-size:10px;color:var(--mut);margin-top:4px}
+.leg{display:flex;gap:12px;font-size:12px;color:var(--mut);margin-top:6px} .leg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}
+.mex{list-style:none;padding:0} .mex li{display:grid;grid-template-columns:28px 1fr auto;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:start}
+.mex li:first-child{border:0} .mex b{font-size:13px;font-weight:600;display:block} .mex small{font-size:12px;display:block}
+.mex time{font-size:12px;color:var(--mut)}
+.ic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-weight:700;background:var(--bg)}
+.warn{background:var(--neg-bg);border-radius:12px;padding:10px 12px 10px 28px;font-size:12px;margin-bottom:12px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;
+padding:6px 0 calc(env(safe-area-inset-bottom) + 6px)} nav a{flex:1;text-align:center;font-size:12px;color:var(--mut);text-decoration:none;padding:6px}
+nav a.on{color:var(--ink);font-weight:600}
+</style></head><body>
+<div class="top"><span>Hoje · 29/12</span><span>atualizado 22:47</span></div>
+<div class="hero"><p>Lucro do dia, Carlão + Agatha</p>
+<p class="big neg">−R$ 1.002</p>
+<p>R$ 6.803 gastos para R$ 5.800 faturados</p></div>
+<div class="strip"><div><span>ROI</span><b class="neg">0.85</b></div>
+<div><span>Vendas</span><b>79</b></div>
+<div><span>CPA</span><b>R$ 86</b></div></div>
+<ul class="warn"><li>nome repetido: ORFA Carlão BR 1-1-x ML24-THUANY 29/12 (14 pedidos foram pra que gasta mais)</li><li>nome repetido: Carlão BR 1-1-x QUANTO-COBRA 29/12 (5 pedidos foram pra que gasta mais)</li></ul>
+<section class="card">
+  <header><span class="dot" style="background:var(--c1)"></span><h2>Carlão</h2>
+    <span class="roi pos">ROI 1.44</span></header>
+  <p class="big pos">+R$ 608</p>
+  <dl><div><dt>Gasto</dt><dd>R$ 1.366</dd></div><div><dt>Faturado</dt><dd>R$ 1.974</dd></div>
+  <div><dt>Vendas</dt><dd>19 <small>+7 up</small></dd></div>
+  <div><dt>CPA</dt><dd>R$ 72</dd></div></dl>
+  <ul class="ads"><li><span>Melhor</span><b>Carlão BR DDB-V3 1-1-x 29/12</b><em class="pos">−R$ 2</em></li>
+  <li><span>Pior</span><b>Carlão BR THUANY-CULOTE-ML1-B 1-1-x 29/12</b><em class="neg">−R$ 350</em></li></ul><p class="note">+ 39 renovações (R$ 1.771) fora do lucro do dia</p>
+</section><section class="card">
+  <header><span class="dot" style="background:var(--c2)"></span><h2>Agatha</h2>
+    <span class="roi neg">ROI 0.70</span></header>
+  <p class="big neg">−R$ 1.610</p>
+  <dl><div><dt>Gasto</dt><dd>R$ 5.437</dd></div><div><dt>Faturado</dt><dd>R$ 3.827</dd></div>
+  <div><dt>Vendas</dt><dd>60 <small>+7 up</small></dd></div>
+  <div><dt>CPA</dt><dd>R$ 91</dd></div></dl>
+  <ul class="ads"><li><span>Melhor</span><b>Agatha BR AMIGA-E v1-menininha 29/12</b><em class="pos">+R$ 449</em></li>
+  <li><span>Pior</span><b>Agatha BR 303 Body Splash 25/12</b><em class="neg">−R$ 265</em></li></ul>
+</section>
+<section class="card"><h3>Lucro acumulado</h3><p class="sub">Só front + upsell; a linha tracejada é o zero</p><svg viewBox="0 0 340 170" role="img" aria-label="Lucro acumulado por expert ao longo do dia"><line x1="44" x2="306" y1="146.3" y2="146.3" class="grid"/><text x="38" y="149.3" class="ax" text-anchor="end">−R$ 1.800</text><line x1="44" x2="306" y1="100.7" y2="100.7" class="grid"/><text x="38" y="103.7" class="ax" text-anchor="end">−R$ 900</text><line x1="44" x2="306" y1="55.2" y2="55.2" class="zero"/><text x="38" y="58.2" class="ax" text-anchor="end">0</text><text x="44.0" y="164" class="ax" text-anchor="middle">20:03</text><text x="186.9" y="164" class="ax" text-anchor="middle">21:47</text><text x="306.0" y="164" class="ax" text-anchor="middle">22:49</text><polyline points="44.0,39.7 67.8,39.9 91.6,42.6 115.5,44.0 139.3,44.5 163.1,45.4 186.9,46.4 210.7,47.4 234.5,48.3 258.4,35.8 282.2,23.3 306.0,24.4" fill="none" stroke="var(--c1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="306.0" cy="24.4" r="3.5" fill="var(--c1)"/><text x="312.0" y="28.4" class="lab" fill="var(--c1)">Car</text><polyline points="44.0,131.7 67.8,132.4 91.6,134.4 115.5,125.4 139.3,127.0 163.1,123.5 186.9,126.6 210.7,129.0 234.5,131.0 258.4,131.9 282.2,134.1 306.0,136.7" fill="none" stroke="var(--c2)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="306.0" cy="136.7" r="3.5" fill="var(--c2)"/><text x="312.0" y="140.7" class="lab" fill="var(--c2)">Aga</text></svg></section>
+<section class="card"><h3>Vendas por hora</h3><div class="bars"><div class="b" title="0h: Carlão 0, Agatha 1"><i style="height:12%;background:var(--c2)"></i><i style="height:0%;background:var(--c1)"></i></div><div class="b" title="1h: Carlão 0, Agatha 0"><i style="height:0%;background:var(--c2)"></i><i style="height:0%;background:var(--c1)"></i></div><div class="b" title="2h: Carlão 0, Agatha 0"><i style="height:0%;background:var(--c2)"></i><i style="height:0%;background:var(--c1)"></i></div><div class="b" title="3h: Carlão 0, Agatha 0"><i style="height:0%;background:var(--c2)"></i><i style="height:0%;background:var(--c1)"></i></div><div class="b" title="4h: Carlão 0, Agatha 0"><i style="height:0%;background:var(--c2)"></i><i style="height:0%;background:var(--c1)"></i></div><div class="b" title="5h: Carlão 0, Agatha 0"><i style="height:0%;background:var(--c2)"></i><i style="height:0%;background:var(--c1)"></i></div><div class="b" title="6h: Carlão 0, Agatha 4"><i style="height:50%;background:var(--c2)"></i><i style="height:0%;background:var(--c1)"></i></div><div class="b" title="7h: Carlão 2, Agatha 2"><i style="height:25%;background:var(--c2)"></i><i style="height:25%;background:var(--c1)"></i></div><div class="b" title="8h: Carlão 1, Agatha 6"><i style="height:75%;background:var(--c2)"></i><i style="height:12%;background:var(--c1)"></i></div><div class="b" title="9h: Carlão 0, Agatha 7"><i style="height:88%;background:var(--c2)"></i><i style="height:0%;background:var(--c1)"></i></div><div class="b" title="10h: Carlão 0, Agatha 5"><i style="height:62%;background:var(--c2)"></i><i style="height:0%;background:var(--c1)"></i></div><div class="b" title="11h: Carlão 4, Agatha 4"><i style="height:50%;background:var(--c2)"></i><i style="height:50%;background:var(--c1)"></i></div><div class="b" title="12h: Carlão 2, Agatha 2"><i style="height:25%;background:var(--c2)"></i><i style="height:25%;background:var(--c1)"></i></div><div class="b" title="13h: Carlão 1, Agatha 2"><i style="height:25%;background:var(--c2)"></i><i style="height:12%;background:var(--c1)"></i></div><div class="b" title="14h: Carlão 1, Agatha 3"><i style="height:38%;background:var(--c2)"></i><i style="height:12%;background:var(--c1)"></i></div><div class="b" title="15h: Carlão 2, Agatha 5"><i style="height:62%;background:var(--c2)"></i><i style="height:25%;background:var(--c1)"></i></div><div class="b" title="16h: Carlão 0, Agatha 1"><i style="height:12%;background:var(--c2)"></i><i style="height:0%;background:var(--c1)"></i></div><div class="b" title="17h: Carlão 2, Agatha 4"><i style="height:50%;background:var(--c2)"></i><i style="height:25%;background:var(--c1)"></i></div><div class="b" title="18h: Carlão 1, Agatha 4"><i style="height:50%;background:var(--c2)"></i><i style="height:12%;background:var(--c1)"></i></div><div class="b" title="19h: Carlão 0, Agatha 1"><i style="height:12%;background:var(--c2)"></i><i style="height:0%;background:var(--c1)"></i></div><div class="b" title="20h: Carlão 0, Agatha 5"><i style="height:62%;background:var(--c2)"></i><i style="height:0%;background:var(--c1)"></i></div><div class="b" title="21h: Carlão 1, Agatha 4"><i style="height:50%;background:var(--c2)"></i><i style="height:12%;background:var(--c1)"></i></div><div class="b" title="22h: Carlão 2, Agatha 0"><i style="height:0%;background:var(--c2)"></i><i style="height:25%;background:var(--c1)"></i></div><div class="b" title="23h: Carlão 0, Agatha 0"><i style="height:0%;background:var(--c2)"></i><i style="height:0%;background:var(--c1)"></i></div></div>
+<div class="hx"><span>0h</span><span>6h</span><span>12h</span><span>18h</span><span>23h</span></div>
+<div class="leg"><span><i style="background:var(--c1)"></i>Carlão</span><span><i style="background:var(--c2)"></i>Agatha</span></div></section>
+<section class="card"><h3>Mexidas do gestor</h3><ul class="mex"><li><span class="ic neg">✕</span><div><b>Agatha BR 303 Body Splash 25/12</b><small>corte · vendendo com ROI 0.68 &lt; 0.8 e gasto &gt; R$ 300: -50%</small></div><time>22:47</time></li><li><span class="ic pos">↑</span><div><b>Carlão BR C2312-04 v3-barra-branca 29/12</b><small>escala · 5 vendas e ROI 1.97 (≥ 3 e ≥ 1.4): €100</small></div><time>22:30</time></li><li><span class="ic neg">✕</span><div><b>Carlão BR 1-1-x QUANTO-COBRA 29/12</b><small>corte · vendendo com ROI 0.99 entre 0.8 e 1.2: -30%</small></div><time>22:30</time></li><li><span class="ic ">•</span><div><b>Agatha BR C5 v2-noticia 29/12</b><small>volta · correção: escala feita com teto de prejuízo do dia já estourado (bug corrigido)</small></div><time>21:45</time></li><li><span class="ic ">•</span><div><b>Agatha BR AMIGA-E v1-menininha 29/12</b><small>volta · correção: escala feita com teto de prejuízo do dia já estourado (bug corrigido)</small></div><time>21:45</time></li><li><span class="ic pos">↑</span><div><b>Agatha BR AMIGA-E v1-menininha 29/12</b><small>escala · 5 vendas e ROI 3.17 (≥ 3 e ≥ 1.4): €100</small></div><time>21:30</time></li><li><span class="ic pos">↑</span><div><b>Agatha BR C5 v2-noticia 29/12</b><small>escala · 3 vendas e ROI 2.07 (≥ 3 e ≥ 1.4): €100</small></div><time>21:30</time></li><li><span class="ic neg">✕</span><div><b>Agatha BR TRUQUE-H1 v2 29/12</b><small>corte · vendendo com ROI 1.18 entre 0.8 e 1.2: -30%</small></div><time>20:38</time></li><li><span class="ic neg">✕</span><div><b>Carlão BR C2312-04 v3-barra-branca 29/12</b><small>corte · vendendo com ROI 1.11 entre 0.8 e 1.2: -30%</small></div><time>20:06</time></li><li><span class="ic neg">✕</span><div><b>Agatha BR 300 Natal Look Do Natal 25/12</b><small>corte · vendendo com ROI 0.95 entre 0.8 e 1.2: -30%</small></div><time>20:06</time></li><li><span class="ic neg">✕</span><div><b>Agatha BR TRUQUE-H1 v2-vermelho 29/12</b><small>corte · vendendo com ROI 0.88 entre 0.8 e 1.2: -30%</small></div><time>20:06</time></li></ul></section>
+<nav><a class="on" href="#">Resumo</a><a href="#">Campanhas</a><a href="#">Contas</a><a href="#">Mexidas</a></nav>
+</body></html>
