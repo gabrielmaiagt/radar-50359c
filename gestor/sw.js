@@ -18,4 +18,4 @@ self.addEventListener('fetch',event=>{
  }
 })
 
-// visual 086bb761bf4584d6
+// visual fe6924af6fd7ce15
