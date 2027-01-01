@@ -1,15 +1,15 @@
 {
  "dia": "2026-12-31",
- "atualizado_em": "2027-01-01T02:16:42.554Z",
+ "atualizado_em": "2027-01-01T02:31:23.447Z",
  "experts": {
   "carlao": {
    "nome": "Carlão",
-   "gasto": 965.08,
+   "gasto": 978.04,
    "vendas_front": 7,
    "upsell": 4,
    "faturamento": 803.47,
-   "lucro": -161.61,
-   "roi_front_up": 0.83,
+   "lucro": -174.57,
+   "roi_front_up": 0.82,
    "recorrencia": 3,
    "recorrencia_fat": 128.61,
    "front_sem_utm": 7,
@@ -17,10 +17,10 @@
    "up_sem_dono": 4,
    "produto_desconhecido": 0,
    "utmify_resumo": {
-    "gasto": 1061.82,
-    "fat": 2756.37,
-    "lucro": 1694.54,
-    "roi": 2.595882613884208,
+    "gasto": 1062.74,
+    "fat": 2756.26,
+    "lucro": 1693.51,
+    "roi": 2.593531892311357,
     "vendas": 37
    },
    "produtos": {
@@ -77,24 +77,24 @@
     0
    ],
    "aquecimento": {
-    "gasto": 139.31,
+    "gasto": 140.18,
     "campanhas": [
-     {
-      "id": "52576945588099",
-      "nome": "Carlão BR ENGAJ aquecimento 30/12",
-      "conta": "CA MAXSCALE Pr1me (carlao)",
-      "conta_id": "1821399959130834",
-      "status": "ACTIVE",
-      "gasto": 22.41,
-      "obj": "OUTCOME_ENGAGEMENT"
-     },
      {
       "id": "52580450245856",
       "nome": "Carlão BR ENGAJ aquecimento 30/12",
       "conta": "CA MAXSCALE Fixwell (carlao)",
       "conta_id": "936470309455024",
       "status": "ACTIVE",
-      "gasto": 22.1,
+      "gasto": 22.29,
+      "obj": "OUTCOME_ENGAGEMENT"
+     },
+     {
+      "id": "52576945588099",
+      "nome": "Carlão BR ENGAJ aquecimento 30/12",
+      "conta": "CA MAXSCALE Pr1me (carlao)",
+      "conta_id": "1821399959130834",
+      "status": "ACTIVE",
+      "gasto": 22.56,
       "obj": "OUTCOME_ENGAGEMENT"
      },
      {
@@ -103,25 +103,7 @@
       "conta": "CA MAXSCALE Maisa (carlao)",
       "conta_id": "2395826977914755",
       "status": "ACTIVE",
-      "gasto": 16.84,
-      "obj": "OUTCOME_ENGAGEMENT"
-     },
-     {
-      "id": "52716353969178",
-      "nome": "Carlão BR ENGAJ aquecimento 30/12",
-      "conta": "CA MAXSCALE B A Eletrica (carlao)",
-      "conta_id": "1107149002372036",
-      "status": "ACTIVE",
-      "gasto": 17.25,
-      "obj": "OUTCOME_ENGAGEMENT"
-     },
-     {
-      "id": "52567292456301",
-      "nome": "Carlão BR ENGAJ aquecimento 30/12",
-      "conta": "CA MAXSCALE Grandmedical (carlao)",
-      "conta_id": "1621159093371877",
-      "status": "ACTIVE",
-      "gasto": 18.52,
+      "gasto": 16.91,
       "obj": "OUTCOME_ENGAGEMENT"
      },
      {
@@ -130,7 +112,25 @@
       "conta": "CA MAXSCALE A. Soraggi (carlao)",
       "conta_id": "2730105880782169",
       "status": "ACTIVE",
-      "gasto": 21.07,
+      "gasto": 21.16,
+      "obj": "OUTCOME_ENGAGEMENT"
+     },
+     {
+      "id": "52716353969178",
+      "nome": "Carlão BR ENGAJ aquecimento 30/12",
+      "conta": "CA MAXSCALE B A Eletrica (carlao)",
+      "conta_id": "1107149002372036",
+      "status": "ACTIVE",
+      "gasto": 17.4,
+      "obj": "OUTCOME_ENGAGEMENT"
+     },
+     {
+      "id": "52567292456301",
+      "nome": "Carlão BR ENGAJ aquecimento 30/12",
+      "conta": "CA MAXSCALE Grandmedical (carlao)",
+      "conta_id": "1621159093371877",
+      "status": "ACTIVE",
+      "gasto": 18.7,
       "obj": "OUTCOME_ENGAGEMENT"
      },
      {
@@ -139,7 +139,7 @@
       "conta": "CA MAXSCALE Cjrauto (carlao)",
       "conta_id": "1692712052388028",
       "status": "ACTIVE",
-      "gasto": 21.12,
+      "gasto": 21.16,
       "obj": "OUTCOME_ENGAGEMENT"
      },
      {
@@ -188,7 +188,7 @@
      "lpv": 0,
      "ic": 0,
      "gasto_meta": 0.02,
-     "fb": "https://fb.me/2aW4g7K5muIyoCE",
+     "fb": "https://fb.me/29mZbOAPVpfdoOT",
      "video": "1920529502705898"
     },
     {
@@ -207,7 +207,7 @@
      "lpv": 0,
      "ic": 0,
      "gasto_meta": 0.02,
-     "fb": "https://fb.me/2lAYFgNOpOUSSdy",
+     "fb": "https://fb.me/2mMOEAc5RB0SN63",
      "video": "1502878671966595"
     },
     {
@@ -260,7 +260,7 @@
      "lpv": 348,
      "ic": 61,
      "gasto_meta": 17.88,
-     "fb": "https://fb.me/ziR4b31skggbxbb",
+     "fb": "https://fb.me/1X3dNpvp2inaveT",
      "video": "1913294856347191"
     },
     {
@@ -347,7 +347,7 @@
      "lpv": 0,
      "ic": 0,
      "gasto_meta": 0.01,
-     "fb": "https://fb.me/25a8VkPB4WZLYm3",
+     "fb": "https://fb.me/26ArKoQBtlslZrD",
      "video": "1361801506071738"
     },
     {
@@ -366,7 +366,7 @@
      "lpv": 1,
      "ic": 0,
      "gasto_meta": 0.01,
-     "fb": "https://fb.me/2eCwiKNRZzUSXiL",
+     "fb": "https://fb.me/2e0WIf44Ovj8cFe",
      "video": "1719864816351236"
     },
     {
@@ -385,7 +385,7 @@
      "lpv": 0,
      "ic": 0,
      "gasto_meta": 0.04,
-     "fb": "https://fb.me/1YkY8yX0Bvpl2Zn",
+     "fb": "https://fb.me/1Yar6YCQ56ZEo2O",
      "video": "4563344880594063"
     },
     {
@@ -455,7 +455,7 @@
      "lpv": 1,
      "ic": 0,
      "gasto_meta": 0.05,
-     "fb": "https://fb.me/28nABxnD7SPizFS",
+     "fb": "https://fb.me/1WjJ0k2rMlxHWPR",
      "video": "29553912637552279"
     },
     {
@@ -474,7 +474,7 @@
      "lpv": 36,
      "ic": 4,
      "gasto_meta": 9.83,
-     "fb": "https://fb.me/24Xx6gBMtqQKgl8",
+     "fb": "https://fb.me/1YCYzAlE2KEbRUl",
      "video": "1167066076036893"
     },
     {
@@ -493,7 +493,7 @@
      "lpv": 82,
      "ic": 4,
      "gasto_meta": 17.21,
-     "fb": "https://fb.me/26hIT5ZPoEMqtsa",
+     "fb": "https://fb.me/1ZoU4oESYAmEt10",
      "video": "4676433259305394"
     },
     {
@@ -512,7 +512,7 @@
      "lpv": 42,
      "ic": 6,
      "gasto_meta": 16.66,
-     "fb": "https://fb.me/1YSSJV8fHyW98W1",
+     "fb": "https://fb.me/1YqTuAW4MvBPnrW",
      "video": "1172264695590992"
     },
     {
@@ -548,7 +548,7 @@
      "lpv": 261,
      "ic": 32,
      "gasto_meta": 52.46,
-     "fb": "https://fb.me/2mjjc8OhTNFKwoB",
+     "fb": "https://fb.me/2lu0r8KAZAWd0gC",
      "video": "1759642405718068"
     },
     {
@@ -578,20 +578,20 @@
      "fat": 0,
      "status": "ACTIVE",
      "criado": "2026-12-28",
-     "imp": 8881,
+     "imp": 8882,
      "cliques": 59,
      "v3s": 1177,
      "lpv": 62,
      "ic": 4,
      "gasto_meta": 17.49,
-     "fb": "https://fb.me/25jmHrwzOwothda",
+     "fb": "https://fb.me/1XVceqKZIawZmxY",
      "video": "1486323590253145"
     }
    ],
    "funil": {
-    "imp": 165154,
+    "imp": 165694,
     "cliques": 874,
-    "v3s": 72333,
+    "v3s": 72688,
     "lpv": 883,
     "ic": 122,
     "compras": 18
@@ -599,12 +599,12 @@
   },
   "agatha": {
    "nome": "Agatha",
-   "gasto": 1299.91,
+   "gasto": 1320.17,
    "vendas_front": 30,
    "upsell": 3,
    "faturamento": 1784.14,
-   "lucro": 484.23,
-   "roi_front_up": 1.37,
+   "lucro": 463.97,
+   "roi_front_up": 1.35,
    "recorrencia": 0,
    "recorrencia_fat": 0,
    "front_sem_utm": 2,
@@ -612,10 +612,10 @@
    "up_sem_dono": 0,
    "produto_desconhecido": 0,
    "utmify_resumo": {
-    "gasto": 1148.05,
+    "gasto": 1151.34,
     "fat": 2639.36,
-    "lucro": 1491.31,
-    "roi": 2.299001459485382,
+    "lucro": 1488.02,
+    "roi": 2.292430415590303,
     "vendas": 37
    },
    "produtos": {
@@ -686,18 +686,18 @@
      "nome": "Agatha BR 303 Body Splash 25/12",
      "campanha_id": "120254685921690247",
      "conta": "HT 8151 (luiza mota)",
-     "gasto": 301.86,
+     "gasto": 306.27,
      "vendas": 12,
      "fat": 808.25,
      "status": "ACTIVE",
      "criado": "2026-12-24",
-     "imp": 44067,
-     "cliques": 472,
+     "imp": 44460,
+     "cliques": 474,
      "v3s": 0,
      "lpv": 396,
      "ic": 40,
-     "gasto_meta": 52.91,
-     "fb": "https://fb.me/1YUWkefWqswvaHy",
+     "gasto_meta": 53.46,
+     "fb": "https://fb.me/1Yp3Nx0rOPVKG6m",
      "video": null
     },
     {
@@ -716,7 +716,7 @@
      "lpv": 304,
      "ic": 37,
      "gasto_meta": 66.76,
-     "fb": "https://fb.me/2lqIvk8Alt6mdWK",
+     "fb": "https://fb.me/2dDgTgHjJC2YwzH",
      "video": "1715676550057358"
     },
     {
@@ -735,7 +735,7 @@
      "lpv": 73,
      "ic": 16,
      "gasto_meta": 15.45,
-     "fb": "https://fb.me/24JohUsFv1lBVMM",
+     "fb": "https://fb.me/1Y47gRaZCnismol",
      "video": "1197888449262777"
     },
     {
@@ -754,7 +754,7 @@
      "lpv": 42,
      "ic": 11,
      "gasto_meta": 10.3,
-     "fb": "https://fb.me/2A8jkio2T4vQF45",
+     "fb": "https://fb.me/1YgB2tvlM2p4JkW",
      "video": "1221444427108582"
     },
     {
@@ -773,7 +773,7 @@
      "lpv": 20,
      "ic": 1,
      "gasto_meta": 6.55,
-     "fb": "https://fb.me/2kOBaIfVbY84Hgp",
+     "fb": "https://fb.me/2QnCsaHY6Klm4M7",
      "video": "1174157828707185"
     },
     {
@@ -781,18 +781,18 @@
      "nome": "Agatha BR FICHA-B v4-noticia 26/12",
      "campanha_id": "120254693561950247",
      "conta": "HT 8151 (luiza mota)",
-     "gasto": 51.4,
+     "gasto": 52.37,
      "vendas": 1,
      "fat": 39.73,
      "status": "ACTIVE",
      "criado": "2026-12-25",
-     "imp": 4837,
-     "cliques": 49,
-     "v3s": 1129,
-     "lpv": 42,
+     "imp": 4871,
+     "cliques": 50,
+     "v3s": 1145,
+     "lpv": 44,
      "ic": 10,
-     "gasto_meta": 9.06,
-     "fb": "https://fb.me/z593lj6a29qoRxd",
+     "gasto_meta": 9.15,
+     "fb": "https://fb.me/2hgIbTYcJnWBG1y",
      "video": "1152235444474515"
     },
     {
@@ -811,7 +811,7 @@
      "lpv": 108,
      "ic": 21,
      "gasto_meta": 10.15,
-     "fb": "https://fb.me/ze7sANJFD4mm62J",
+     "fb": "https://fb.me/25m805JVFaVjGpd",
      "video": "1478721017237738"
     },
     {
@@ -830,7 +830,7 @@
      "lpv": 7,
      "ic": 0,
      "gasto_meta": 2.84,
-     "fb": "https://fb.me/1U8lOO77pxkqify",
+     "fb": "https://fb.me/2fLXNLhqlfs50iS",
      "video": "1724558179058728"
     },
     {
@@ -866,7 +866,7 @@
      "lpv": 30,
      "ic": 9,
      "gasto_meta": 8.47,
-     "fb": "https://fb.me/29cavcQfpTQZu2m",
+     "fb": "https://fb.me/2atfkQdm5C3lGxH",
      "video": "1041926825653901"
     },
     {
@@ -919,7 +919,7 @@
      "lpv": 1,
      "ic": 0,
      "gasto_meta": 0.32,
-     "fb": "https://fb.me/261dvXpQ3cB26zA",
+     "fb": "https://fb.me/2a2kealKsTWBKvH",
      "video": "2570309696829412"
     },
     {
@@ -938,7 +938,7 @@
      "lpv": 0,
      "ic": 0,
      "gasto_meta": 0.04,
-     "fb": "https://fb.me/2rKkkKG7mgVs9FO",
+     "fb": "https://fb.me/ziUbzyhNhCyyDBs",
      "video": "1706749787758051"
     },
     {
@@ -957,15 +957,15 @@
      "lpv": 30,
      "ic": 4,
      "gasto_meta": 7.8,
-     "fb": "https://fb.me/28YnbysuWxihSwa",
+     "fb": "https://fb.me/2dc9fvzdEryBKPy",
      "video": "1111474501905538"
     }
    ],
    "funil": {
-    "imp": 137112,
-    "cliques": 1255,
-    "v3s": 17501,
-    "lpv": 1064,
+    "imp": 137539,
+    "cliques": 1258,
+    "v3s": 17517,
+    "lpv": 1066,
     "ic": 150,
     "compras": 58
    }
@@ -980,7 +980,7 @@
    "nome": "ORFA Carlão BR 1-1-x ML24-THUANY 29/12",
    "status": "ACTIVE",
    "criada": "2026-12-29T02:48:40+0100",
-   "gasto": 877.81,
+   "gasto": 889.98,
    "orc_brl": 699.39,
    "vendas_utmify": 10,
    "fat_utmify": 761.23,
@@ -991,12 +991,12 @@
    "cbo": true,
    "estrutura": "1-1-x",
    "n_ads": 7,
-   "gasto_moeda": 145.04,
-   "gasto_dia_conta": 21.05,
+   "gasto_moeda": 147.05,
+   "gasto_dia_conta": 23.06,
    "orc_moeda": 115.56,
    "orc_eur": 115.56,
-   "pct_orc": 1.26,
-   "pct_orc_dia_conta": 0.18,
+   "pct_orc": 1.27,
+   "pct_orc_dia_conta": 0.2,
    "front": 6,
    "front_net": 253.48,
    "up": 4,
@@ -1032,8 +1032,8 @@
    "ambigua": 10,
    "ultima_venda": "2027-01-01T01:41:21.000Z",
    "fat": 761.23,
-   "lucro": -116.58,
-   "roi_front_up": 0.87
+   "lucro": -128.75,
+   "roi_front_up": 0.86
   },
   {
    "id": "120252248911330509",
@@ -1043,7 +1043,7 @@
    "nome": "Carlão BR 1-1-x CAMPEOES-C 30/12",
    "status": "ACTIVE",
    "criada": "2026-12-30T10:09:53+0100",
-   "gasto": 87.27,
+   "gasto": 88.06,
    "orc_brl": 67.78,
    "vendas_utmify": 1,
    "fat_utmify": 42.25,
@@ -1054,12 +1054,12 @@
    "cbo": true,
    "estrutura": "1-1-x",
    "n_ads": 5,
-   "gasto_moeda": 14.42,
-   "gasto_dia_conta": 2.02,
+   "gasto_moeda": 14.55,
+   "gasto_dia_conta": 2.15,
    "orc_moeda": 11.2,
    "orc_eur": 11.2,
-   "pct_orc": 1.29,
-   "pct_orc_dia_conta": 0.18,
+   "pct_orc": 1.3,
+   "pct_orc_dia_conta": 0.19,
    "front": 1,
    "front_net": 42.25,
    "up": 0,
@@ -1094,7 +1094,7 @@
    ],
    "ultima_venda": "2026-12-31T03:38:28.000Z",
    "fat": 42.25,
-   "lucro": -45.02,
+   "lucro": -45.81,
    "roi_front_up": 0.48
   },
   {
@@ -223816,7 +223816,7 @@
    "nome": "Agatha BR 1-1-x CAMPEOES-DEZ 31/12",
    "status": "ACTIVE",
    "criada": "2026-12-31T09:18:52+0100",
-   "gasto": 735.1,
+   "gasto": 750.05,
    "orc_brl": 1059.14,
    "vendas_utmify": 15,
    "fat_utmify": 607.59,
@@ -223827,12 +223827,12 @@
    "cbo": true,
    "estrutura": "1-1-x",
    "n_ads": 6,
-   "gasto_moeda": 121.46,
-   "gasto_dia_conta": 28.3,
+   "gasto_moeda": 123.93,
+   "gasto_dia_conta": 30.77,
    "orc_moeda": 175,
    "orc_eur": 175,
-   "pct_orc": 0.69,
-   "pct_orc_dia_conta": 0.16,
+   "pct_orc": 0.71,
+   "pct_orc_dia_conta": 0.18,
    "front": 15,
    "front_net": 607.59,
    "up": 0,
@@ -223868,8 +223868,8 @@
    "ambigua": 15,
    "ultima_venda": "2027-01-01T01:31:50.000Z",
    "fat": 607.59,
-   "lucro": -127.51,
-   "roi_front_up": 0.83
+   "lucro": -142.46,
+   "roi_front_up": 0.81
   },
   {
    "id": "120254685921690247",
@@ -223879,7 +223879,7 @@
    "nome": "Agatha BR 303 Body Splash 25/12",
    "status": "ACTIVE",
    "criada": "2026-12-24T19:24:11-0300",
-   "gasto": 302.52,
+   "gasto": 305.67,
    "orc_brl": 404.7,
    "vendas_utmify": 12,
    "fat_utmify": 808.25,
@@ -223890,12 +223890,12 @@
    "cbo": true,
    "estrutura": "1-1-1",
    "n_ads": 1,
-   "gasto_moeda": 52.91,
-   "gasto_dia_conta": 52.91,
+   "gasto_moeda": 53.46,
+   "gasto_dia_conta": 53.46,
    "orc_moeda": 70.78,
    "orc_eur": 66.87,
-   "pct_orc": 0.75,
-   "pct_orc_dia_conta": 0.75,
+   "pct_orc": 0.76,
+   "pct_orc_dia_conta": 0.76,
    "front": 10,
    "front_net": 407,
    "up": 2,
@@ -223930,8 +223930,8 @@
    ],
    "ultima_venda": "2026-12-31T20:47:50.000Z",
    "fat": 808.25,
-   "lucro": 505.73,
-   "roi_front_up": 2.67
+   "lucro": 502.58,
+   "roi_front_up": 2.64
   },
   {
    "id": "120249984841540240",
@@ -223941,7 +223941,7 @@
    "nome": "Agatha BR C5 v2-noticia 29/12",
    "status": "ACTIVE",
    "criada": "2026-12-29T03:20:40+0100",
-   "gasto": 54.23,
+   "gasto": 55.5,
    "orc_brl": 60.52,
    "vendas_utmify": 4,
    "fat_utmify": 288.84,
@@ -223952,12 +223952,12 @@
    "cbo": true,
    "estrutura": "1-1-1",
    "n_ads": 1,
-   "gasto_moeda": 8.96,
-   "gasto_dia_conta": 0.79,
+   "gasto_moeda": 9.17,
+   "gasto_dia_conta": 1,
    "orc_moeda": 10,
    "orc_eur": 10,
-   "pct_orc": 0.9,
-   "pct_orc_dia_conta": 0.08,
+   "pct_orc": 0.92,
+   "pct_orc_dia_conta": 0.1,
    "front": 3,
    "front_net": 119.19,
    "up": 1,
@@ -223992,8 +223992,8 @@
    ],
    "ultima_venda": "2026-12-31T12:09:39.000Z",
    "fat": 288.84,
-   "lucro": 234.61,
-   "roi_front_up": 5.33
+   "lucro": 233.34,
+   "roi_front_up": 5.2
   },
   {
    "id": "120254693561950247",
@@ -224003,7 +224003,7 @@
    "nome": "Agatha BR FICHA-B v4-noticia 26/12",
    "status": "ACTIVE",
    "criada": "2026-12-25T16:30:54-0300",
-   "gasto": 51.8,
+   "gasto": 52.32,
    "orc_brl": 60.55,
    "vendas_utmify": 1,
    "fat_utmify": 39.73,
@@ -224014,8 +224014,8 @@
    "cbo": true,
    "estrutura": "1-1-1",
    "n_ads": 1,
-   "gasto_moeda": 9.06,
-   "gasto_dia_conta": 9.06,
+   "gasto_moeda": 9.15,
+   "gasto_dia_conta": 9.15,
    "orc_moeda": 10.59,
    "orc_eur": 10,
    "pct_orc": 0.86,
@@ -224054,8 +224054,8 @@
    ],
    "ultima_venda": "2026-12-31T10:20:01.000Z",
    "fat": 39.73,
-   "lucro": -12.07,
-   "roi_front_up": 0.77
+   "lucro": -12.59,
+   "roi_front_up": 0.76
   },
   {
    "id": "120255639945700655",
@@ -224065,7 +224065,7 @@
    "nome": "Agatha BR V2-DIA1 v3 29/12",
    "status": "ACTIVE",
    "criada": "2026-12-29T03:47:19+0100",
-   "gasto": 54.41,
+   "gasto": 54.59,
    "orc_brl": 60.52,
    "vendas_utmify": 1,
    "fat_utmify": 39.73,
@@ -224076,8 +224076,8 @@
    "cbo": true,
    "estrutura": "1-1-1",
    "n_ads": 1,
-   "gasto_moeda": 8.99,
-   "gasto_dia_conta": 0.87,
+   "gasto_moeda": 9.02,
+   "gasto_dia_conta": 0.9,
    "orc_moeda": 10,
    "orc_eur": 10,
    "pct_orc": 0.9,
@@ -224116,7 +224116,7 @@
    ],
    "ultima_venda": "2026-12-31T04:35:01.000Z",
    "fat": 39.73,
-   "lucro": -14.68,
+   "lucro": -14.86,
    "roi_front_up": 0.73
   },
   {
@@ -224185,7 +224185,7 @@
    "nome": "Agatha BR TRUQUE-H1 v2-vermelho 29/12",
    "status": "ACTIVE",
    "criada": "2026-12-29T02:45:19+0100",
-   "gasto": 36.43,
+   "gasto": 36.62,
    "orc_brl": 60.52,
    "vendas_utmify": 0,
    "fat_utmify": 0,
@@ -224196,11 +224196,11 @@
    "cbo": true,
    "estrutura": "1-1-1",
    "n_ads": 1,
-   "gasto_moeda": 6.02,
-   "gasto_dia_conta": 0.68,
+   "gasto_moeda": 6.05,
+   "gasto_dia_conta": 0.71,
    "orc_moeda": 10,
    "orc_eur": 10,
-   "pct_orc": 0.6,
+   "pct_orc": 0.61,
    "pct_orc_dia_conta": 0.07,
    "front": 0,
    "front_net": 0,
@@ -224235,7 +224235,7 @@
     0
    ],
    "fat": 0,
-   "lucro": -36.43,
+   "lucro": -36.62,
    "roi_front_up": 0
   },
   {
@@ -232906,7 +232906,7 @@
    "conta": "CA03 Itopic (carlao)",
    "conta_id": "2372577613014957",
    "expert": "carlao",
-   "gasto": 965.08,
+   "gasto": 978.04,
    "front": 7,
    "fat": 803.48,
    "ativas": 32,
@@ -232930,11 +232930,11 @@
     "reprovados": 0,
     "lista_reprov": []
    },
-   "roi_front_up": 0.83,
+   "roi_front_up": 0.82,
    "tres_dias": {
     "front": 24,
-    "gasto": 2616.74,
-    "roi": 1.13
+    "gasto": 2629.7,
+    "roi": 1.12
    },
    "boa": false,
    "punida": false
@@ -232943,7 +232943,7 @@
    "conta": "CA13 Itopic (agatha)",
    "conta_id": "2058332367770221",
    "expert": "agatha",
-   "gasto": 789.51,
+   "gasto": 804.64,
    "front": 16,
    "fat": 647.32,
    "ativas": 22,
@@ -232967,11 +232967,11 @@
     "reprovados": 0,
     "lista_reprov": []
    },
-   "roi_front_up": 0.82,
+   "roi_front_up": 0.8,
    "tres_dias": {
     "front": 26,
-    "gasto": 1988.72,
-    "roi": 0.62
+    "gasto": 2003.85,
+    "roi": 0.61
    },
    "boa": false,
    "punida": false
@@ -232980,7 +232980,7 @@
    "conta": "HT 8151 (luiza mota)",
    "conta_id": "1949681795745395",
    "expert": "agatha",
-   "gasto": 354.32,
+   "gasto": 357.99,
    "front": 11,
    "fat": 847.98,
    "ativas": 33,
@@ -232996,10 +232996,10 @@
    "status_meta": 1,
    "moeda": "USD",
    "fuso": "America/Sao_Paulo",
-   "roi_front_up": 2.39,
+   "roi_front_up": 2.37,
    "tres_dias": {
     "front": 42,
-    "gasto": 3025.58,
+    "gasto": 3029.25,
     "roi": 0.95
    },
    "boa": false,
@@ -233009,7 +233009,7 @@
    "conta": "CA12 Itopic (agatha)",
    "conta_id": "954121348110359",
    "expert": "agatha",
-   "gasto": 119.65,
+   "gasto": 120.92,
    "front": 3,
    "fat": 288.84,
    "ativas": 90,
@@ -233033,10 +233033,10 @@
     "reprovados": 0,
     "lista_reprov": []
    },
-   "roi_front_up": 2.41,
+   "roi_front_up": 2.39,
    "tres_dias": {
     "front": 23,
-    "gasto": 1691.92,
+    "gasto": 1693.19,
     "roi": 1.02
    },
    "boa": false,
@@ -233046,7 +233046,7 @@
    "conta": "CA11 Itopic (agatha)",
    "conta_id": "676214656618660",
    "expert": "agatha",
-   "gasto": 36.43,
+   "gasto": 36.62,
    "front": 0,
    "fat": 0,
    "ativas": 3,
@@ -233082,7 +233082,7 @@
    "roi_front_up": 0,
    "tres_dias": {
     "front": 9,
-    "gasto": 1090.32,
+    "gasto": 1090.51,
     "roi": 0.33
    },
    "boa": false,
@@ -235963,6 +235963,21 @@
    },
    "agatha": {
     "g": 1299.91,
+    "v": 30,
+    "u": 3,
+    "f": 1784.14
+   }
+  },
+  {
+   "hora": "23:32",
+   "carlao": {
+    "g": 978.04,
+    "v": 7,
+    "u": 4,
+    "f": 803.47
+   },
+   "agatha": {
+    "g": 1320.17,
     "v": 30,
     "u": 3,
     "f": 1784.14
